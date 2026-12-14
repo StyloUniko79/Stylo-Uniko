@@ -463,8 +463,6 @@ body.admin-route .admin-topbar{padding-right:76px}
 @media(max-width:560px){.wrap{width:min(100% - 32px,1100px)}.nav{gap:10px}.brand-name{font-size:1.1rem}.nav nav{gap:13px}.hero{min-height:390px;padding:58px 0 64px}.hero p{font-size:.96rem}.actions .btn{flex:1 1 145px}.section-head{margin-bottom:16px}.gallery{gap:8px}.photo-caption{padding:36px 11px 12px}.service{padding:13px}.contact{padding:19px}.footer-inner{align-items:center}}
 @media(prefers-reduced-motion:reduce){.real-photo img,.btn,.nav nav a{transition:none!important}.real-photo:hover img,.btn:hover{transform:none}}
 
-
-
 /* STYLO ÚNIKO · renovación de turnos */
 .stylo-booking-intro{padding:0 0 17px;margin-bottom:10px;border-bottom:1px solid #34343b}.stylo-booking-kicker,.stylo-agenda-eyebrow{display:inline-block;color:#ff555b;font-size:.68rem;font-weight:900;letter-spacing:.16em}.stylo-booking-intro h3{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.1;margin:8px 0;color:#fff}.stylo-booking-intro p{color:#bdbdc6;margin:0;font-size:.9rem}.stylo-booking-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.stylo-booking-steps span{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #383840;border-radius:99px;background:#101014;color:#ddd;font-size:.72rem;font-weight:700}.stylo-booking-steps b{color:#ff555b}.booking-card{border-radius:18px;box-shadow:0 16px 45px #0005}.booking-card input:focus,.booking-card select:focus{outline:2px solid #ed1c24;outline-offset:2px;border-color:#ed1c24}.booking-card .btn.primary{width:100%;min-height:48px;font-weight:900;letter-spacing:.04em;border-radius:10px}.booking-status{line-height:1.5}.stylo-agenda-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 12px}.stylo-agenda-toolbar h4{margin:4px 0 0;font-size:1.05rem;color:#fff}.stylo-agenda-switch{display:flex;gap:5px;padding:4px;background:#09090c;border:1px solid #36363e;border-radius:11px}.stylo-agenda-switch button{border:0;background:transparent;color:#aaa;padding:9px 12px;border-radius:8px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}.stylo-agenda-switch button.is-active{background:#ed1c24;color:#fff;box-shadow:0 4px 14px #ed1c2440}.stylo-agenda-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stylo-agenda-metric{background:linear-gradient(145deg,#19191f,#101014);border:1px solid #34343d;border-radius:12px;padding:11px}.stylo-agenda-metric b{display:block;font-size:1.35rem;color:#fff}.stylo-agenda-metric span{display:block;color:#aaa;font-size:.7rem;margin-top:3px}.stylo-agenda-calendar{border:1px solid #34343d;background:#101014;border-radius:15px;padding:14px;margin:12px 0}.stylo-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.stylo-calendar-head strong{font-size:1rem;text-transform:capitalize}.stylo-calendar-head button{border:1px solid #444;background:#202026;color:#fff;border-radius:8px;padding:8px 12px;font-size:1rem}.stylo-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.stylo-calendar-weekday{text-align:center;color:#888;font-size:.68rem;font-weight:800;padding:5px 0}.stylo-calendar-day{min-height:66px;border:1px solid #303038;border-radius:9px;background:#17171c;color:#ddd;padding:6px;text-align:left;cursor:pointer;position:relative}.stylo-calendar-day.is-muted{opacity:.35}.stylo-calendar-day.is-today{border-color:#ed1c24}.stylo-calendar-day.is-selected{background:#3a171a;border-color:#ff4b52;box-shadow:inset 0 0 0 1px #ff4b52}.stylo-calendar-day b{font-size:.78rem}.stylo-calendar-day small{display:block;color:#ff777c;font-size:.65rem;margin-top:6px}.stylo-calendar-details{margin-top:14px;border-top:1px solid #333;padding-top:12px}.stylo-calendar-details h5{margin:0 0 9px;font-size:.9rem}.stylo-calendar-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#19191f;border:1px solid #333;border-radius:9px;margin-top:7px;font-size:.8rem}.stylo-calendar-item strong{color:#fff}.stylo-calendar-item span{color:#bbb}.stylo-calendar-empty{color:#999;font-size:.82rem;padding:10px 0}.stylo-agenda-calendar[hidden]{display:none!important}
 @media(max-width:650px){.stylo-agenda-toolbar{align-items:flex-start;flex-direction:column}.stylo-agenda-switch{width:100%}.stylo-agenda-switch button{flex:1}.stylo-agenda-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stylo-calendar-day{min-height:52px;padding:4px}.stylo-calendar-day small{font-size:.58rem}.stylo-booking-steps{gap:5px}.stylo-booking-steps span{font-size:.65rem;padding:6px 8px}}
@@ -632,6 +630,7 @@ body.admin-route .admin-topbar{padding-right:76px}
      </section>
      <section class="admin-panel-section" data-admin-panel="clients">
       <div class="admin-section-intro"><span>COMUNIDAD</span><h3>Clientes y Club STYLO</h3><p>Socios, tarjetas privadas y recomendaciones.</p></div>
+      <div class="admin-subpanel"><h3>Directorio de clientes</h3><p class="note">Editá nombre y WhatsApp de un cliente. Los cambios se aplican a sus reservas guardadas, sin borrar el historial. También podés cancelar de una vez sus reservas pendientes.</p><input id="adminClientsSearch" type="search" placeholder="Buscar por nombre o WhatsApp" aria-label="Buscar clientes"><div id="adminClientDirectory" class="admin-photo-list" style="margin-top:12px"></div></div>
       <div class="admin-subpanel"><h3>Socios Club STYLO</h3><div id="adminClubMembers"></div></div>
       <div class="admin-subpanel"><h3>Tarjetas privadas de clientes</h3><div id="adminCustomerCards" class="admin-photo-list"></div></div>
       <div class="admin-subpanel"><h3>Referidos completados</h3><div id="adminReferrals" class="admin-photo-list"></div></div>
@@ -681,7 +680,7 @@ body.admin-route .admin-topbar{padding-right:76px}
   }
   document.querySelectorAll('[data-admin-target]').forEach(button=>button.addEventListener('click',()=>activateAdminPanel(button.dataset.adminTarget)));
   document.querySelectorAll('[data-admin-jump]').forEach(button=>button.addEventListener('click',()=>activateAdminPanel(button.dataset.adminJump)));
-  document.getElementById('adminRefresh').addEventListener('click',async()=>{try{await requireAdmin();say('Actualizando información...');await Promise.all([loadPhotos(),loadAdminExtras(),loadAdminCustomerCards()]);say('Panel actualizado.');}catch(e){say(e.message||'No se pudo actualizar el panel.');}});
+  document.getElementById('adminRefresh').addEventListener('click',async()=>{try{await requireAdmin();say('Actualizando información...');await Promise.all([loadPhotos(),loadAdminExtras(),loadAdminCustomerCards(),loadAdminClientDirectory()]);say('Panel actualizado.');}catch(e){say(e.message||'No se pudo actualizar el panel.');}});
 
   const say = (message) => { status.textContent = message || ""; };
   const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -736,12 +735,78 @@ body.admin-route .admin-topbar{padding-right:76px}
     }catch(e){const host=document.getElementById('adminCustomerCards');if(host)host.textContent='Las tarjetas aparecerán cuando ejecutes la actualización SQL.';}
   }
 
+  async function loadAdminClientDirectory(){
+    const host=document.getElementById('adminClientDirectory');
+    if(!host||!supabase)return;
+    try{
+      await requireAdmin();
+      const [{data,error},{data:blockedRows,error:blockedError}]=await Promise.all([
+        supabase.from('appointments').select('customer_name,phone,appointment_date,status').order('appointment_date',{ascending:false}).limit(3000),
+        supabase.from('blocked_phones').select('phone_normalized')
+      ]);
+      if(error)throw error;
+      const blockFeatureAvailable=!blockedError;
+      if(blockedError && blockedError.code!=='42P01' && blockedError.code!=='PGRST205')throw blockedError;
+      const blockedSet=new Set((blockedRows||[]).map(x=>x.phone_normalized));
+      const grouped=new Map();
+      (data||[]).forEach(a=>{
+        const phone=String(a.phone||'').trim();
+        const key=phone.replace(/\D/g,'')||phone.toLocaleLowerCase('es-AR');
+        if(!key)return;
+        if(!grouped.has(key))grouped.set(key,{name:a.customer_name||'Cliente',phones:new Set(),count:0,pending:0,last:a.appointment_date||''});
+        const c=grouped.get(key);c.phones.add(phone);c.count++;if(a.status==='pending')c.pending++;
+        if((a.appointment_date||'')>c.last){c.last=a.appointment_date;c.name=a.customer_name||c.name;}
+      });
+      const clients=[...grouped.entries()].map(([key,c])=>({...c,key,phones:[...c.phones]})).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+      host.replaceChildren();
+      const filter=(document.getElementById('adminClientsSearch')?.value||'').trim().toLocaleLowerCase('es-AR');
+      const visible=clients.filter(c=>(c.name+' '+c.phones.join(' ')).toLocaleLowerCase('es-AR').includes(filter));
+      visible.forEach(c=>{
+        const row=document.createElement('div');row.className='admin-photo-row';row.style.flexWrap='wrap';
+        const normalizedPhone=(c.phones[0]||'').replace(/\D/g,'').slice(-10);
+        const isBlocked=blockedSet.has(normalizedPhone);
+        const info=document.createElement('span');info.style.flex='1 1 220px';info.textContent=`${c.name} · ${c.phones.join(' / ')} · ${c.count} turno(s) · último: ${c.last||'s/d'}${isBlocked?' · BLOQUEADO':''}`;
+        const edit=document.createElement('button');edit.type='button';edit.className='admin-secondary';edit.textContent='Editar cliente';
+        edit.addEventListener('click',()=>{
+          const editor=document.createElement('div');editor.style.cssText='display:grid;grid-template-columns:1fr 1fr auto;gap:8px;width:100%;margin-top:8px';
+          const name=document.createElement('input');name.maxLength=70;name.value=c.name;name.setAttribute('aria-label','Nombre del cliente');
+          const phone=document.createElement('input');phone.maxLength=30;phone.type='tel';phone.value=c.phones[0]||'';phone.setAttribute('aria-label','WhatsApp del cliente');
+          const save=document.createElement('button');save.type='button';save.className='admin-secondary';save.textContent='Guardar';
+          save.addEventListener('click',async()=>{
+            const nextName=name.value.trim(),nextPhone=phone.value.trim();
+            if(nextName.length<2||nextName.length>70||nextPhone.replace(/\D/g,'').length<6||nextPhone.length>30){say('Revisá el nombre y el WhatsApp del cliente.');return;}
+            save.disabled=true;
+            try{await requireAdmin();const {error:updateError}=await supabase.from('appointments').update({customer_name:nextName,phone:nextPhone}).in('phone',c.phones);if(updateError)throw updateError;say('Cliente actualizado en sus reservas.');await loadAdminClientDirectory();await loadAdminExtras();}
+            catch(err){say(err.message||'No se pudo actualizar el cliente.');save.disabled=false;}
+          });
+          editor.append(name,phone,save);row.append(editor);name.focus();
+        });
+        row.append(info,edit);
+        if(blockFeatureAvailable && normalizedPhone.length>=6){
+          const block=document.createElement('button');block.type='button';block.className='admin-secondary';block.textContent=isBlocked?'Desbloquear':'Bloquear troll';
+          block.addEventListener('click',async()=>{
+            try{await requireAdmin();
+              if(isBlocked){const {error:delError}=await supabase.from('blocked_phones').delete().eq('phone_normalized',normalizedPhone);if(delError)throw delError;say('Número desbloqueado.');}
+              else{const reason=(prompt('Motivo del bloqueo (opcional):')||'').trim().slice(0,160);const {error:insError}=await supabase.from('blocked_phones').insert({phone_normalized:normalizedPhone,phone_display:c.phones[0],reason});if(insError)throw insError;say('Número bloqueado para nuevas reservas.');}
+              await loadAdminClientDirectory();
+            }catch(err){say(err.message||'No se pudo cambiar el bloqueo.');}
+          });row.append(block);
+        }
+        if(c.pending){const cancel=document.createElement('button');cancel.type='button';cancel.className='admin-secondary';cancel.textContent=`Cancelar ${c.pending} pendiente(s)`;cancel.addEventListener('click',async()=>{if(!confirm(`¿Cancelar todas las reservas pendientes de ${c.name}? El historial se conserva.`))return;try{await requireAdmin();const {error:updateError}=await supabase.from('appointments').update({status:'cancelled'}).in('phone',c.phones).eq('status','pending');if(updateError)throw updateError;say('Reservas pendientes canceladas; el historial se conservó.');await loadAdminClientDirectory();await loadAdminExtras();}catch(err){say(err.message||'No se pudieron cancelar las reservas.');}});row.append(cancel);}
+        host.append(row);
+      });
+      if(!visible.length)host.textContent=clients.length?'No hay clientes que coincidan con la búsqueda.':'Todavía no hay clientes con reservas.';
+      if(!blockFeatureAvailable){const note=document.createElement('p');note.className='note';note.textContent='Para activar el bloqueo de números, ejecutá una vez el archivo STYLO_CLIENTES_SEGURIDAD.sql en Supabase.';host.append(note);}
+    }catch(err){host.textContent='No se pudo cargar el directorio: '+(err.message||'error');}
+  }
+  document.getElementById('adminClientsSearch')?.addEventListener('input',loadAdminClientDirectory);
+
   function showSession(session) {
     const signedIn = Boolean(session);
     loginForm.classList.toggle("admin-hidden", signedIn);
     dashboard.classList.toggle("admin-hidden", !signedIn);
     intro.textContent = signedIn ? "Administrá fotos, precios, turnos, clientes, reseñas y ganancias de STYLO UNIKO." : "Ingresá con el correo y la contraseña de tu cuenta.";
-    if (signedIn) { loadPhotos(); loadAdminExtras(); loadAdminCustomerCards(); }
+    if (signedIn) { loadPhotos(); loadAdminExtras(); loadAdminCustomerCards(); loadAdminClientDirectory(); }
   }
 
   async function requireAdmin() {
@@ -839,10 +904,26 @@ body.admin-route .admin-topbar{padding-right:76px}
   document.getElementById('bookingForm').addEventListener('submit',async e=>{
     e.preventDefault(); const out=document.getElementById('bookingStatus');
     if(!supabase){out.textContent='El sistema de reservas todavía no está configurado.';return;}
-    const payload={p_customer_name:document.getElementById('bookingName').value.trim(),p_phone:document.getElementById('bookingPhone').value.trim(),p_service:document.getElementById('bookingService').value,p_place:document.getElementById('bookingPlace').value,p_date:bookingDate.value,p_time:bookingTime.value,p_referrer_phone:document.getElementById('bookingReferrerPhone').value.trim()||null,p_coupon_code:appliedCouponCode||null};
-    out.textContent='Enviando solicitud...';const {error}=await supabase.rpc('book_appointment',payload);
-    if(error){out.textContent=error.message.includes('duplicate')?'Ese horario acaba de ocuparse. Elegí otro.':error.message;await refreshSlots();return;}
-    out.textContent='¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';e.target.reset();document.getElementById('couponStatus').textContent='';bookingDate.min=localDate;bookingTime.innerHTML='<option value="">Elegí primero un día</option>';await loadAdminExtrasIfVisible();
+    const customerName=document.getElementById('bookingName').value.trim();
+    const customerPhone=document.getElementById('bookingPhone').value.trim();
+    const service=document.getElementById('bookingService').value;
+    const place=document.getElementById('bookingPlace').value;
+    const date=bookingDate.value,time=bookingTime.value;
+    // Abrimos una pestaña en el gesto del usuario para evitar que el navegador bloquee WhatsApp tras el RPC.
+    const waTab=place==='A domicilio'?window.open('about:blank','_blank'):null;
+    const payload={p_customer_name:customerName,p_phone:customerPhone,p_service:service,p_place:place,p_date:date,p_time:time,p_referrer_phone:document.getElementById('bookingReferrerPhone').value.trim()||null,p_coupon_code:appliedCouponCode||null};
+    out.textContent='Enviando solicitud...';
+    try{
+      const {error}=await supabase.rpc('book_appointment',payload);
+      if(error){if(waTab)waTab.close();out.textContent=error.message.includes('duplicate')?'Ese horario acaba de ocuparse. Elegí otro.':error.message;await refreshSlots();return;}
+      out.textContent=place==='A domicilio'?'¡Turno solicitado! Se abrirá WhatsApp para coordinar la dirección.':'¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';
+      if(place==='A domicilio'){
+        const message=`Hola STYLO ÚNIKO, acabo de solicitar un turno a domicilio.\nNombre: ${customerName}\nWhatsApp: ${customerPhone}\nServicio: ${service}\nFecha: ${date}\nHorario: ${time}\nQuiero coordinar la dirección y el lugar del servicio.`;
+        const url='https://wa.me/5491125999561?text='+encodeURIComponent(message);
+        if(waTab)waTab.location.href=url;else window.location.href=url;
+      }
+      e.target.reset();document.getElementById('couponStatus').textContent='';bookingDate.min=localDate;bookingTime.innerHTML='<option value="">Elegí primero un día</option>';await loadAdminExtrasIfVisible();
+    }catch(err){if(waTab)waTab.close();out.textContent=err.message||'No se pudo registrar el turno.';}
   });
   document.getElementById('reviewForm').addEventListener('submit',async e=>{
     e.preventDefault();const out=document.getElementById('reviewStatus');if(!supabase){out.textContent='Sistema no configurado.';return;}
@@ -1180,7 +1261,8 @@ body.admin-route .admin-topbar{padding-right:76px}
   });
 })();
 </script>
-<style>.stylo-booking-summary{display:grid;gap:4px;margin:10px 0 14px;padding:12px 14px;background:#101014;border:1px solid #383840;border-left:3px solid #ed1c24;border-radius:10px}.stylo-booking-summary span{font-size:.65rem;letter-spacing:.13em;font-weight:900;color:#ff6268}.stylo-booking-summary strong{font-size:.92rem;color:#fff}.stylo-booking-summary small{font-size:.76rem;color:#aaa;line-height:1.5}</style>
+<style>.stylo-booking-summary{display:grid;gap:4px;margin:10px 0 14px;padding:12px 14px;background:#101014;border:1px solid #383840;border-left:3px solid #ed1c24;border-radius:10px}.stylo-booking-summary span{font-size:.65rem;letter-spacing:.13em;font-weight:900;color:#ff6268}.stylo-booking-summary strong{font-size:.92rem;color:#fff}.stylo-booking-summary small{font-size:.76rem;color:#aaa;line-height:1.5}#adminClientsSearch{width:100%;margin:8px 0 12px}.admin-photo-row input{min-width:0;width:100%;background:#111116;color:#fff;border:1px solid #444;border-radius:8px;padding:10px}.admin-photo-row button{margin:3px 4px 3px 0}@media(max-width:640px){#adminClientDirectory .admin-photo-row>div{grid-template-columns:1fr!important}}
+</style>
 
 </body>
 </html>
