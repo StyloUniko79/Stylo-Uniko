@@ -102,6 +102,95 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
 .client-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.client-metric{background:#0d0d11;border:1px solid #33333b;border-radius:13px;padding:14px}.client-metric b{display:block;color:#ff454c;font-size:1.4rem}.client-muted{color:#b9b9c2;font-size:.9rem}.client-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.client-panel input{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#09090c;color:#fff;margin:5px 0 12px}.client-panel button{cursor:pointer}.client-panel .client-btn{background:linear-gradient(135deg,#c90f18,#f02730);color:white;border:1px solid #ff4a50;padding:11px 15px;border-radius:10px;font-weight:800}.client-panel .client-alt{background:#24242a;color:#fff;border:1px solid #484850;padding:11px 15px;border-radius:10px;font-weight:700}
 @media(max-width:600px){.client-grid{grid-template-columns:1fr}.client-card{min-height:190px;padding:19px}}
 @media print{body *{visibility:hidden!important}#club .client-card,#club .client-card *{visibility:visible!important}#club .client-card{position:fixed!important;left:0!important;top:0!important;width:85.6mm!important;height:54mm!important;min-height:54mm!important;margin:0!important;border-radius:4mm!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important} @page{size:90mm 60mm;margin:2mm}}
+
+
+/* RENOVACIÓN VISUAL STYLO ÚNIKO · diciembre 2026 */
+:root{--bg:#08080a;--panel:#141418;--panel-2:#1b1b21;--red:#ed1c24;--red-bright:#ff343c;--white:#fafafd;--muted:#b8b8c2;--line:#303038;--radius:18px;--shadow:0 18px 55px #0008}
+html{scroll-padding-top:110px}
+body{background:radial-gradient(ellipse at 50% -18%,#351014 0,transparent 42%),var(--bg);letter-spacing:.005em}
+::selection{background:#ed1c24;color:#fff}
+:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 44px))}
+header{background:rgba(8,8,10,.88);border-bottom:1px solid #ffffff12;box-shadow:0 8px 30px #0004}
+.nav{min-height:82px}
+.brand{gap:12px;font-size:1.02rem;letter-spacing:1.5px}
+.brand-mark{width:48px;height:48px;border:1px solid #ffffff25;box-shadow:0 0 0 4px #ed1c2412}
+nav{align-items:center;gap:clamp(10px,1.7vw,22px);font-size:.82rem;font-weight:700}
+nav a{padding:9px 0;white-space:nowrap;position:relative;transition:color .2s}
+nav a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--red);transition:right .2s}
+nav a:hover:after{right:0}
+.hero{min-height:640px;padding:clamp(90px,12vw,150px) 0 110px;border-bottom:1px solid #ffffff0d;background:linear-gradient(100deg,#09090bf5 0%,#09090bd9 48%,#09090b70 100%)}
+.hero:before{width:620px;height:620px;right:-110px;top:-30px;background:radial-gradient(circle,#ed1c2433 0,transparent 68%);filter:blur(12px)}
+.hero-content{max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:4px}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--red)}
+h1{font-size:clamp(3.6rem,10vw,8.2rem);letter-spacing:-.075em;line-height:.88;margin:22px 0 26px;text-shadow:0 10px 35px #0008}
+h1 span{filter:drop-shadow(0 8px 24px #ed1c2430)}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);line-height:1.8;color:#c5c5ce;max-width:570px}
+.actions{gap:14px;margin-top:34px}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:10px;font-size:.82rem;letter-spacing:.045em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.primary{background:linear-gradient(135deg,#c91019,#f22a33);border-color:#fa3b43;box-shadow:0 10px 28px #ed1c2433}
+.btn:not(.primary){background:#ffffff08;border-color:#ffffff35}
+.btn:hover{transform:translateY(-3px);box-shadow:0 13px 30px #0006}
+section{padding:clamp(64px,8vw,100px) 0;position:relative}
+section:nth-of-type(even){background:linear-gradient(180deg,#ffffff03,transparent 78%)}
+.section-head{margin-bottom:36px;max-width:720px}
+.section-head small{font-size:.72rem;letter-spacing:4px;display:inline-block}
+.section-head h2{font-size:clamp(2.2rem,5vw,3.7rem);letter-spacing:-.055em;font-weight:900;margin-top:10px}
+.section-head p{font-size:1rem;line-height:1.75;color:#aaaab4}
+.gallery{gap:20px}
+.photo,.service,.booking-card,.review-card,.client-panel{border:1px solid #ffffff14;border-radius:var(--radius);background:linear-gradient(145deg,#1b1b21,#111115);box-shadow:0 12px 35px #0003}
+.photo{border-radius:var(--radius)}
+.real-photo img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s;filter:saturate(.92)}
+.real-photo:hover img{transform:scale(1.045);filter:saturate(1.08)}
+.photo-caption{padding:62px 22px 22px;background:linear-gradient(transparent,#050507ed)}
+.photo-caption strong{font-size:1.12rem;letter-spacing:.01em}
+.services{gap:20px}
+.service{padding:28px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.service:after{content:"";position:absolute;width:150px;height:150px;right:-70px;top:-70px;border-radius:50%;background:#ed1c2414;filter:blur(8px);pointer-events:none}
+.service:hover{transform:translateY(-5px);border-color:#ed1c2466;box-shadow:var(--shadow)}
+.service>b{font-size:1.15rem;letter-spacing:2px}
+.service h3{font-size:1.25rem;margin:14px 0 8px}
+.service p{line-height:1.7;color:#b8b8c2}
+.service-price{display:inline-block;margin-top:17px;color:#fff;font-size:1.35rem;font-weight:900}
+.booking-grid{align-items:start;gap:22px}
+.booking-card{padding:clamp(20px,3vw,30px)}
+.booking-card h3,.client-panel h3{font-size:1.18rem;margin-top:0}
+.booking-card label,.client-panel label{font-size:.86rem;font-weight:700;color:#e8e8ed}
+.booking-card input,.booking-card select,.booking-card textarea,.client-panel input{min-height:47px;background:#09090c;border:1px solid #3a3a43;border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.booking-card input:focus,.booking-card select:focus,.booking-card textarea:focus,.client-panel input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px #ed1c2422}
+.booking-card button[type=submit]{width:100%;margin-top:16px;min-height:52px}
+.booking-status{font-size:.9rem;line-height:1.6;color:#ddd}
+#bookingPricePreview{padding:13px 15px;background:#ed1c2410;border:1px solid #ed1c2430;border-radius:10px;color:#f4c6c8}
+.client-panel{padding:clamp(20px,4vw,34px)}
+.client-grid{gap:18px}
+.client-card{border:1px solid #ffffff22!important;border-radius:20px!important;box-shadow:0 18px 55px #0008!important}
+.client-metric{border:1px solid #ffffff15!important;border-radius:14px!important;background:#ffffff08!important;padding:18px!important}
+.reviews-grid{gap:18px}
+.review-card{padding:23px}
+.review-card strong{font-size:1rem}
+.review-card p{line-height:1.7;color:#c7c7cf}
+.contact{border-radius:24px;border:1px solid #ed1c2440;background:radial-gradient(circle at 100% 0,#ed1c2424,transparent 42%),linear-gradient(120deg,#1b1b21,#101013);box-shadow:var(--shadow)}
+.contact h2{font-weight:900;letter-spacing:-.055em}
+footer{border-top:1px solid #ffffff14;background:#070709}
+.wa-float{right:22px;bottom:22px;padding:14px 19px;border:1px solid #ffffff30;box-shadow:0 12px 35px #0008;transition:transform .2s,filter .2s}
+.wa-float:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.admin-overlay{padding:14px}
+.admin-box{width:min(980px,100%);max-height:92vh;padding:clamp(20px,3vw,34px);border-radius:22px}
+.admin-box h3{margin-top:24px;font-size:1rem;letter-spacing:.01em}
+.admin-box input,.admin-box select,.admin-box textarea{min-height:44px;padding:11px 13px}
+.admin-photo-row{flex-wrap:wrap;gap:12px;padding:13px}
+.admin-photo-row button,.admin-secondary{min-height:38px;border-radius:9px}
+.admin-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{border-radius:13px;padding:16px;background:linear-gradient(145deg,#1b1b21,#101014)}
+.stat b{font-size:1.45rem;overflow-wrap:anywhere}
+.admin-table th{color:#ff777d;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.admin-table td{color:#e2e2e8}
+@media(max-width:900px){.nav{flex-wrap:wrap;padding:12px 0}.nav nav{width:100%;justify-content:flex-start;overflow-x:auto;padding:3px 0 8px;scrollbar-width:thin}.hero{min-height:560px}}
+@media(max-width:700px){.wrap{width:min(100% - 32px,600px)}nav{gap:18px;font-size:.78rem}.hero{min-height:520px;padding:78px 0}.hero:before{width:390px;height:390px;right:-180px;top:50px}h1{letter-spacing:-.07em}.gallery,.services,.booking-grid,.price-list,.reviews-grid{grid-template-columns:1fr}.photo{min-height:250px}.real-photo,.real-photo img{min-height:320px}.contact{align-items:flex-start;flex-direction:column;gap:18px}.contact .btn{width:100%}.admin-table{display:block;overflow-x:auto;white-space:nowrap}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wa-float{right:14px;bottom:14px;padding:12px 15px;font-size:.82rem}}
+@media(max-width:420px){.brand-mark{width:40px;height:40px}.brand-name{font-size:.9rem}.actions .btn{width:100%}.admin-stats{grid-template-columns:1fr 1fr}.admin-box{padding:17px}.admin-photo-row button,.admin-photo-row a{flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -374,32 +463,41 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
   }
   bookingDate.addEventListener('change',refreshSlots);
   document.getElementById('bookingForm').addEventListener('submit',async e=>{
-    e.preventDefault(); const out=document.getElementById('bookingStatus');
-    if(!supabase){out.textContent='El sistema de reservas todavía no está configurado.';return;}
+    e.preventDefault();const out=document.getElementById('bookingStatus'),submit=e.target.querySelector('button[type="submit"]');
+    if(!supabase){out.textContent='El sistema de reservas no está disponible en este momento.';return;}
+    if(!bookingDate.value||!bookingTime.value){out.textContent='Elegí un día y un horario disponible antes de continuar.';return;}
     const payload={p_customer_name:document.getElementById('bookingName').value.trim(),p_phone:document.getElementById('bookingPhone').value.trim(),p_service:document.getElementById('bookingService').value,p_place:document.getElementById('bookingPlace').value,p_date:bookingDate.value,p_time:bookingTime.value,p_referrer_phone:document.getElementById('bookingReferrerPhone').value.trim()||null};
-    out.textContent='Enviando solicitud...';const {error}=await supabase.rpc('book_appointment',payload);
-    if(error){out.textContent=error.message.includes('duplicate')?'Ese horario acaba de ocuparse. Elegí otro.':error.message;await refreshSlots();return;}
-    out.textContent='¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';e.target.reset();bookingDate.min=localDate;bookingTime.innerHTML='<option value="">Elegí primero un día</option>';await loadAdminExtrasIfVisible();
+    submit.disabled=true;out.textContent='Enviando solicitud...';
+    try{const {error}=await supabase.rpc('book_appointment',payload);if(error)throw error;out.textContent='¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';e.target.reset();bookingDate.min=localDate;bookingTime.innerHTML='<option value="">Elegí primero un día</option>';await loadAdminExtrasIfVisible();}
+    catch(error){const message=String(error.message||'');out.textContent=/duplicate|horario ya fue reservado|horario.*ocupado/i.test(message)?'Ese horario acaba de ocuparse. Elegí otro.':(message||'No se pudo enviar la solicitud. Probá nuevamente.');await refreshSlots();}
+    finally{submit.disabled=false;}
   });
   document.getElementById('reviewForm').addEventListener('submit',async e=>{
-    e.preventDefault();const out=document.getElementById('reviewStatus');if(!supabase){out.textContent='Sistema no configurado.';return;}
-    const {error}=await supabase.rpc('submit_customer_review',{p_customer_name:document.getElementById('reviewName').value.trim(),p_phone:document.getElementById('reviewPhone').value.trim(),p_review_text:document.getElementById('reviewText').value.trim()});
-    out.textContent=error?(error.message.includes('No encontramos')?'Todavía no hay un corte realizado asociado a esos datos, o ya dejaste una opinión.':error.message):'¡Gracias! Tu opinión quedó pendiente de aprobación.';if(!error)e.target.reset();
+    e.preventDefault();const out=document.getElementById('reviewStatus'),submit=e.target.querySelector('button[type="submit"]');if(!supabase){out.textContent='El sistema de opiniones no está disponible en este momento.';return;}
+    submit.disabled=true;out.textContent='Enviando opinión...';
+    try{const {error}=await supabase.rpc('submit_customer_review',{p_customer_name:document.getElementById('reviewName').value.trim(),p_phone:document.getElementById('reviewPhone').value.trim(),p_review_text:document.getElementById('reviewText').value.trim()});if(error)throw error;out.textContent='¡Gracias! Tu opinión quedó pendiente de aprobación.';e.target.reset();}
+    catch(error){const message=String(error.message||'');out.textContent=/No encontramos/i.test(message)?'Todavía no hay un corte realizado asociado a esos datos, o ya dejaste una opinión.':(message||'No se pudo enviar la opinión. Probá nuevamente.');}
+    finally{submit.disabled=false;}
   });
   document.getElementById('sharePage').addEventListener('click',()=>{const url=window.location.href.split('#')[0];const msg='Mirá STYLO UNIKO, mi barbería de confianza: '+url;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
   async function loadAdminExtrasIfVisible(){if(!dashboard.classList.contains('admin-hidden'))await loadAdminExtras();}
   const money=n=>'$'+Number(n||0).toLocaleString('es-AR');
   let clubPoints=0, clubDiscount=0;
   async function refreshPricePreview(){
+    const preview=document.getElementById('bookingPricePreview');
     const service=document.getElementById('bookingService').value;
-    const {data,error}=await supabase.from('barber_services').select('price').eq('service_name',service).maybeSingle();
-    const base=Number(data?.price||0);
-    document.getElementById('bookingPricePreview').textContent=error?'No se pudo consultar el precio.':`Precio del servicio: ${money(base)} · Si tenés beneficios del Club STYLO, el descuento se valida de forma privada al reservar.`;
+    if(!supabase){preview.textContent='Los precios se mostrarán cuando se conecte el sistema.';return;}
+    try{
+      const {data,error}=await supabase.from('barber_services').select('price').eq('service_name',service).maybeSingle();
+      if(error)throw error;
+      if(!data){preview.textContent='Consultá el precio de este servicio por WhatsApp.';return;}
+      preview.textContent=`Precio del servicio: ${money(data.price)} · Los beneficios del Club STYLO se aplican automáticamente al reservar.`;
+    }catch(error){preview.textContent='No se pudo consultar el precio. Probá nuevamente en unos minutos.';}
   }
   document.getElementById('bookingService').addEventListener('change',refreshPricePreview);
   document.getElementById('bookingPhone').addEventListener('blur',refreshPricePreview);
   // La consulta pública por teléfono se reemplazó por el portal privado de socios.
-  document.getElementById('joinWaitlist').addEventListener('click',async()=>{const out=document.getElementById('waitlistStatus');const name=document.getElementById('bookingName').value.trim(),phone=document.getElementById('bookingPhone').value.trim(),service=document.getElementById('bookingService').value,date=document.getElementById('bookingDate').value,time=bookingTime.value||null;if(!name||phone.length<6||!date){out.textContent='Completá nombre, WhatsApp y día para anotarte.';return;}const {error}=await supabase.rpc('join_waitlist',{p_name:name,p_phone:phone,p_service:service,p_date:date,p_time:time});out.textContent=error?error.message:'Listo. Te anotamos y te contactamos si se libera un turno.';});
+  document.getElementById('joinWaitlist').addEventListener('click',async()=>{const out=document.getElementById('waitlistStatus');if(!supabase){out.textContent='La lista de espera no está disponible en este momento.';return;}const name=document.getElementById('bookingName').value.trim(),phone=document.getElementById('bookingPhone').value.trim(),service=document.getElementById('bookingService').value,date=document.getElementById('bookingDate').value,time=bookingTime.value||null;if(!name||phone.length<6||!date){out.textContent='Completá nombre, WhatsApp y día para anotarte.';return;}out.textContent='Enviando solicitud...';try{const {error}=await supabase.rpc('join_waitlist',{p_name:name,p_phone:phone,p_service:service,p_date:date,p_time:time});if(error)throw error;out.textContent='Listo. Te anotamos y te contactamos si se libera un turno.';}catch(error){out.textContent=error.message||'No se pudo completar la solicitud. Probá nuevamente.';}});
   async function loadTransformations(){if(!supabase)return;const {data,error}=await supabase.from('transformations').select('*').order('created_at',{ascending:false});if(error)return;const gal=document.getElementById('transformationsGallery');gal.replaceChildren();(data||[]).forEach(x=>{const card=document.createElement('article');card.className='service';const h=document.createElement('h3');h.textContent=x.title;const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px';[['ANTES',x.before_url],['DESPUÉS',x.after_url]].forEach(([label,url])=>{const box=document.createElement('div');const img=document.createElement('img');img.src=url;img.alt=label;img.style.cssText='width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px';const cap=document.createElement('small');cap.textContent=label;box.append(img,cap);row.append(box);});card.append(h,row);gal.append(card);});if(!data?.length)gal.textContent='Próximamente, transformaciones.';const adminBox=document.getElementById('adminTransformations');if(adminBox&&!dashboard.classList.contains('admin-hidden')){adminBox.replaceChildren();(data||[]).forEach(x=>{const r=document.createElement('div');r.className='admin-photo-row';const t=document.createElement('span');t.textContent=x.title;const d=document.createElement('button');d.textContent='Eliminar';d.onclick=async()=>{if(!confirm('¿Eliminar esta transformación?'))return;const {error}=await supabase.from('transformations').delete().eq('id',x.id);if(error)say(error.message);else loadTransformations();};r.append(t,d);adminBox.append(r);});if(!data?.length)adminBox.textContent='Todavía no publicaste transformaciones.';}}
   document.getElementById('addTransformation').addEventListener('click',async()=>{try{await requireAdmin();const before_url=document.getElementById('beforeUrl').value.trim(),after_url=document.getElementById('afterUrl').value.trim(),title=document.getElementById('transformationTitle').value.trim();if(!before_url.startsWith('http')||!after_url.startsWith('http')||!title)throw new Error('Completá título y las dos URL de imagen.');const {error}=await supabase.from('transformations').insert({before_url,after_url,title});if(error)throw error;['beforeUrl','afterUrl','transformationTitle'].forEach(id=>document.getElementById(id).value='');say('Transformación publicada.');await loadTransformations();}catch(e){say(e.message);}});
   async function loadWaitlistAdmin(){const {data:members}=await supabase.from('club_members').select('phone,points').order('points',{ascending:false});const clubBox=document.getElementById('adminClubMembers');clubBox.replaceChildren();(members||[]).forEach(m=>{const r=document.createElement('div');r.className='admin-photo-row';const t=document.createElement('span');t.textContent=m.phone+' · '+m.points+' puntos';r.append(t);clubBox.append(r);});if(!members?.length)clubBox.textContent='Todavía no hay puntos acumulados.';const {data,error}=await supabase.from('waitlist').select('*').eq('active',true).order('created_at');const box=document.getElementById('adminWaitlist');box.replaceChildren();if(error){box.textContent='No se pudo cargar la lista de espera.';return;} (data||[]).forEach(w=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent=`${w.customer_name} · ${w.phone} · ${w.preferred_date} · ${w.service_name}`;const a=document.createElement('a');a.className='admin-secondary';a.textContent='Avisar por WhatsApp';a.href='https://wa.me/'+w.phone.replace(/\D/g,'')+'?text='+encodeURIComponent('¡Hola! Se liberó un turno en STYLO UNIKO. Respondeme para coordinar.');a.target='_blank';const done=document.createElement('button');done.textContent='Cerrar';done.onclick=async()=>{await supabase.from('waitlist').update({active:false}).eq('id',w.id);loadWaitlistAdmin();};row.append(txt,a,done);box.append(row);});if(!data?.length)box.textContent='No hay personas esperando.';}
@@ -414,9 +512,9 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
   }
   async function loadAdminExtras(){
     try{await requireAdmin(); await loadTransformations();
-      const [{data:prices},{data:bookings},{data:reviews},{count:total},{count:pending},{data:completedRows},{data:expenses},{data:referrals}]=await Promise.all([
+      const results=await Promise.all([
         supabase.from('barber_services').select('service_name,price').order('id'),
-        supabase.from('appointments').select('*').order('appointment_date',{ascending:true}).order('appointment_time',{ascending:true}).limit(100),
+        supabase.from('appointments').select('*').order('created_at',{ascending:false}).limit(100),
         supabase.from('customer_reviews').select('*').eq('approved',false).order('created_at',{ascending:false}),
         supabase.from('appointments').select('*',{count:'exact',head:true}),
         supabase.from('appointments').select('*',{count:'exact',head:true}).eq('status','pending'),
@@ -424,12 +522,14 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
         supabase.from('business_expenses').select('id,amount,description,expense_date').order('expense_date',{ascending:false}),
         supabase.from('referral_events').select('id,referrer_phone,referred_phone,created_at').order('created_at',{ascending:false})
       ]);
+      const failed=results.find(result=>result.error);if(failed)throw failed.error;
+      const [{data:prices},{data:bookings},{data:reviews},{count:total},{count:pending},{data:completedRows},{data:expenses},{data:referrals}]=results;
       const priceBox=document.getElementById('adminPrices');priceBox.replaceChildren();(prices||[]).forEach(x=>{const label=document.createElement('label');label.textContent=x.service_name+' ($)';const input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.dataset.service=x.service_name;input.value=x.price;input.style.cssText='width:100%;padding:10px;background:#0b0b0d;color:white;border:1px solid #444;border-radius:6px;margin:5px 0 12px';const del=document.createElement('button');del.type='button';del.className='admin-secondary';del.textContent='Eliminar servicio';del.style.margin='0 0 14px';del.addEventListener('click',async()=>{if(!confirm('¿Eliminar el servicio '+x.service_name+' de la lista? Las reservas anteriores conservarán su descripción.'))return;const {error}=await supabase.from('barber_services').delete().eq('service_name',x.service_name);if(error)say(error.message);else{say('Servicio eliminado.');loadAdminExtras();loadPublicContent();}});priceBox.append(label,input,del);});
       const gross=(completedRows||[]).reduce((sum,x)=>sum+Number(x.price_charged||0),0);const expenseTotal=(expenses||[]).reduce((sum,x)=>sum+Number(x.amount||0),0);const monthKey=new Date().toISOString().slice(0,7);const monthGross=(completedRows||[]).filter(x=>String(x.appointment_date).slice(0,7)===monthKey).reduce((sum,x)=>sum+Number(x.price_charged||0),0);const monthExpenses=(expenses||[]).filter(x=>String(x.expense_date).slice(0,7)===monthKey).reduce((sum,x)=>sum+Number(x.amount||0),0);const net=gross-expenseTotal;const monthNet=monthGross-monthExpenses;
       document.getElementById('adminStats').innerHTML='<div class="stat"><b>'+ (total||0) +'</b>Reservas totales</div><div class="stat"><b>'+ (pending||0) +'</b>Pendientes</div><div class="stat"><b>'+ (completedRows||[]).length +'</b>Cortes realizados</div><div class="stat"><b>'+money(gross)+'</b>Ingresos acumulados</div><div class="stat"><b>'+money(monthGross)+'</b>Ingresos del mes</div><div class="stat"><b>'+money(expenseTotal)+'</b>Gastos registrados</div><div class="stat"><b>'+money(net)+'</b>Ganancia neta acumulada</div><div class="stat"><b>'+money(monthNet)+'</b>Ganancia neta del mes</div><div class="stat"><b>'+ (referrals||[]).length +'</b>Referidos completados</div><div class="stat"><b>'+ (reviews||[]).length +'</b>Opiniones por aprobar</div>';
       const expenseBox=document.getElementById('adminExpenses');expenseBox.replaceChildren();(expenses||[]).forEach(ex=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent=ex.expense_date+' · '+ex.description+' · '+money(ex.amount);const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{if(!confirm('¿Eliminar este gasto?'))return;const {error}=await supabase.from('business_expenses').delete().eq('id',ex.id);if(error)say(error.message);else loadAdminExtras();};row.append(txt,del);expenseBox.append(row);});if(!expenses?.length)expenseBox.textContent='Todavía no cargaste gastos.';
       const referralBox=document.getElementById('adminReferrals');referralBox.replaceChildren();(referrals||[]).forEach(ref=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent='Recomendó: '+ref.referrer_phone+' · Nuevo cliente: '+ref.referred_phone;row.append(txt);referralBox.append(row);});if(!referrals?.length)referralBox.textContent='Todavía no hay referidos completados.';
-      const b=document.getElementById('adminBookings');b.replaceChildren();const table=document.createElement('table');table.className='admin-table';table.innerHTML='<thead><tr><th>Cliente</th><th>Fecha / hora</th><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead>';const tbody=document.createElement('tbody');(bookings||[]).forEach(x=>{const tr=document.createElement('tr');const vals=[x.customer_name+' · '+x.phone,x.appointment_date+' · '+String(x.appointment_time).slice(0,5),x.service_name+' · '+x.place,x.status];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});const td=document.createElement('td');const btn=document.createElement('button');btn.textContent=x.status==='completed'?'Realizado':(x.status==='confirmed'?'Marcar realizado':'Confirmar');btn.addEventListener('click',async()=>{const next=x.status==='pending'?'confirmed':'completed';const {error}=await supabase.from('appointments').update({status:next}).eq('id',x.id);if(error)say(error.message);else{say(next==='completed'?'Turno completado. Se acreditó el punto.':'Turno confirmado.');loadAdminExtras();}});const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.addEventListener('click',async()=>{const {error}=await supabase.from('appointments').update({status:'cancelled'}).eq('id',x.id);if(error)say(error.message);else loadAdminExtras();});td.append(btn,cancel);tr.append(td);tbody.append(tr);});table.append(tbody);b.append(table);
+      const b=document.getElementById('adminBookings');b.replaceChildren();const table=document.createElement('table');table.className='admin-table';table.innerHTML='<thead><tr><th>Cliente</th><th>Fecha / hora</th><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead>';const tbody=document.createElement('tbody');(bookings||[]).forEach(x=>{const tr=document.createElement('tr');const vals=[x.customer_name+' · '+x.phone,x.appointment_date+' · '+String(x.appointment_time).slice(0,5),x.service_name+' · '+x.place,x.status];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});const td=document.createElement('td');if(x.status!=='cancelled'&&x.status!=='completed'){const btn=document.createElement('button');btn.textContent=x.status==='confirmed'?'Marcar realizado':'Confirmar turno';btn.addEventListener('click',async()=>{const next=x.status==='pending'?'confirmed':'completed';const {error}=await supabase.from('appointments').update({status:next}).eq('id',x.id);if(error)say(error.message);else{say(next==='completed'?'Turno completado. Se acreditó el punto.':'Turno confirmado.');await loadAdminExtras();}});const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.addEventListener('click',async()=>{if(!confirm('¿Cancelar este turno?'))return;const {error}=await supabase.from('appointments').update({status:'cancelled'}).eq('id',x.id);if(error)say(error.message);else await loadAdminExtras();});td.append(btn,cancel);}else{const state=document.createElement('span');state.textContent=x.status==='completed'?'Finalizado':'Cancelado';td.append(state);}tr.append(td);tbody.append(tr);});table.append(tbody);b.append(table);
       const rb=document.getElementById('adminReviews');rb.replaceChildren();(reviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const ok=document.createElement('button');ok.textContent='Publicar';ok.onclick=async()=>{const {error}=await supabase.from('customer_reviews').update({approved:true}).eq('id',r.id);if(error)say(error.message);else{loadAdminExtras();loadPublicContent();}};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id);if(error)say(error.message);else loadAdminExtras();};row.append(t,ok,del);rb.append(row);});if(!reviews?.length)rb.textContent='No hay opiniones pendientes.'; await loadWaitlistAdmin();
     }catch(err){say(err.message||'No se pudo cargar el panel.');}
   }
@@ -511,7 +611,8 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
  }
  async function ensureProfile(user,extra={}){
    const meta=user.user_metadata||{};
-   const payload={id:user.id,display_name:extra.display_name||meta.full_name||meta.name||user.phone||user.email||'Socio STYLO',phone:extra.phone||user.phone||null};
+   const payload={id:user.id,display_name:extra.display_name||meta.full_name||meta.name||user.phone||user.email||'Socio STYLO'};
+   const verifiedOrProvidedPhone=extra.phone||user.phone;if(verifiedOrProvidedPhone)payload.phone=verifiedOrProvidedPhone;
    const {error}=await db.from('customer_profiles').upsert({...payload,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;
    const {data:profile,error:pe}=await db.from('customer_profiles').select('id,display_name,phone,card_number').eq('id',user.id).single();if(pe)throw pe;
    const {data:card,error:ce}=await db.rpc('get_my_club_card');if(ce)throw ce;
