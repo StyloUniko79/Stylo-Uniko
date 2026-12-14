@@ -997,13 +997,43 @@ body.admin-route .admin-topbar{padding-right:76px}
     const {data:reviews}=await supabase.from('customer_reviews').select('id,customer_name,review_text').eq('approved',true).order('created_at',{ascending:false}).limit(12);
     const list=document.getElementById('reviewsList');list.replaceChildren();(reviews||[]).forEach(r=>{const card=document.createElement('article');card.className='review-card';const name=document.createElement('strong');name.textContent=r.customer_name;const p=document.createElement('p');p.textContent=r.review_text;card.append(name,p);list.append(card);});if(!reviews?.length)list.textContent='Todavía no hay opiniones publicadas.';
   }
+  async function renderApprovedReviews(){
+    const box=document.getElementById('adminApprovedReviews');
+    box.replaceChildren();
+    const loading=document.createElement('p');loading.className='note';loading.textContent='Cargando opiniones publicadas...';box.append(loading);
+    try{
+      const {data,error}=await supabase.from('customer_reviews').select('id,customer_name,review_text,created_at').eq('approved',true).order('created_at',{ascending:false});
+      if(error)throw error;
+      box.replaceChildren();
+      (data||[]).forEach(r=>{
+        const row=document.createElement('div');row.className='admin-photo-row';
+        const info=document.createElement('span');info.textContent=(r.customer_name||'Cliente')+': '+(r.review_text||'');
+        const del=document.createElement('button');del.type='button';del.className='admin-secondary';del.textContent='ELIMINAR OPINIÓN';
+        del.addEventListener('click',async()=>{
+          if(!confirm('¿Eliminar definitivamente esta opinión publicada? No se borrarán turnos ni datos del cliente.'))return;
+          del.disabled=true;del.textContent='ELIMINANDO...';
+          try{
+            await requireAdmin();
+            const {data:deleted,error:deleteError}=await supabase.from('customer_reviews').delete().eq('id',r.id).eq('approved',true).select('id');
+            if(deleteError)throw deleteError;
+            if(!deleted||!deleted.length)throw new Error('Supabase no permitió borrar esta opinión. Revisá las políticas RLS de DELETE para customer_reviews.');
+            say('Opinión eliminada correctamente.');
+            await renderApprovedReviews();
+            await loadPublicContent();
+          }catch(err){say(err.message||'No se pudo eliminar la opinión.');del.disabled=false;del.textContent='ELIMINAR OPINIÓN';}
+        });
+        row.append(info,del);box.append(row);
+      });
+      if(!data?.length)box.textContent='No hay opiniones publicadas.';
+    }catch(err){box.replaceChildren();const msg=document.createElement('p');msg.className='note';msg.textContent='No se pudieron cargar las opiniones aprobadas: '+(err.message||'error');box.append(msg);}
+  }
+
   async function loadAdminExtras(){
-    try{await requireAdmin(); await loadTransformations();
+    try{await requireAdmin(); await renderApprovedReviews(); await loadTransformations();
       const results=await Promise.all([
         supabase.from('barber_services').select('service_name,price').order('id'),
         supabase.from('appointments').select('*').order('appointment_date',{ascending:false}).order('appointment_time',{ascending:false}).limit(200),
         supabase.from('customer_reviews').select('*').eq('approved',false).order('created_at',{ascending:false}),
-        supabase.from('customer_reviews').select('*').eq('approved',true).order('created_at',{ascending:false}),
         supabase.from('appointments').select('*',{count:'exact',head:true}),
         supabase.from('appointments').select('*',{count:'exact',head:true}).eq('status','pending'),
         supabase.from('appointments').select('price_charged,appointment_date').eq('status','completed'),
@@ -1011,7 +1041,7 @@ body.admin-route .admin-topbar{padding-right:76px}
         supabase.from('referral_events').select('id,referrer_phone,referred_phone,created_at').order('created_at',{ascending:false})
       ]);
       const failed=results.find(result=>result.error);if(failed)throw failed.error;
-      const [{data:prices},{data:bookings},{data:reviews},{data:approvedReviews},{count:total},{count:pending},{data:completedRows},{data:expenses},{data:referrals}]=results;
+      const [{data:prices},{data:bookings},{data:reviews},{count:total},{count:pending},{data:completedRows},{data:expenses},{data:referrals}]=results;
       const priceBox=document.getElementById('adminPrices');priceBox.replaceChildren();(prices||[]).forEach(x=>{const label=document.createElement('label');label.textContent=x.service_name+' ($)';const input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.dataset.service=x.service_name;input.value=x.price;input.style.cssText='width:100%;padding:10px;background:#0b0b0d;color:white;border:1px solid #444;border-radius:6px;margin:5px 0 12px';const del=document.createElement('button');del.type='button';del.className='admin-secondary';del.textContent='Eliminar servicio';del.style.margin='0 0 14px';del.addEventListener('click',async()=>{if(!confirm('¿Eliminar el servicio '+x.service_name+' de la lista? Las reservas anteriores conservarán su descripción.'))return;const {error}=await supabase.from('barber_services').delete().eq('service_name',x.service_name);if(error)say(error.message);else{say('Servicio eliminado.');loadAdminExtras();loadPublicContent();}});priceBox.append(label,input,del);});
       const gross=(completedRows||[]).reduce((sum,x)=>sum+Number(x.price_charged||0),0);const expenseTotal=(expenses||[]).reduce((sum,x)=>sum+Number(x.amount||0),0);const monthParts=new Intl.DateTimeFormat('en',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit'}).formatToParts(new Date());const monthKey=monthParts.find(p=>p.type==='year').value+'-'+monthParts.find(p=>p.type==='month').value;const monthGross=(completedRows||[]).filter(x=>String(x.appointment_date).slice(0,7)===monthKey).reduce((sum,x)=>sum+Number(x.price_charged||0),0);const monthExpenses=(expenses||[]).filter(x=>String(x.expense_date).slice(0,7)===monthKey).reduce((sum,x)=>sum+Number(x.amount||0),0);const net=gross-expenseTotal;const monthNet=monthGross-monthExpenses;
       document.getElementById('adminStats').innerHTML='<div class="stat"><b>'+ (total||0) +'</b>Reservas totales</div><div class="stat"><b>'+ (pending||0) +'</b>Pendientes</div><div class="stat"><b>'+ (completedRows||[]).length +'</b>Cortes realizados</div><div class="stat"><b>'+money(gross)+'</b>Ingresos acumulados</div><div class="stat"><b>'+money(monthGross)+'</b>Ingresos del mes</div><div class="stat"><b>'+money(expenseTotal)+'</b>Gastos registrados</div><div class="stat"><b>'+money(net)+'</b>Ganancia neta acumulada</div><div class="stat"><b>'+money(monthNet)+'</b>Ganancia neta del mes</div><div class="stat"><b>'+ (referrals||[]).length +'</b>Referidos completados</div><div class="stat"><b>'+ (reviews||[]).length +'</b>Opiniones por aprobar</div>';
@@ -1019,7 +1049,6 @@ body.admin-route .admin-topbar{padding-right:76px}
       const referralBox=document.getElementById('adminReferrals');referralBox.replaceChildren();(referrals||[]).forEach(ref=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent='Recomendó: '+ref.referrer_phone+' · Nuevo cliente: '+ref.referred_phone;row.append(txt);referralBox.append(row);});if(!referrals?.length)referralBox.textContent='Todavía no hay referidos completados.';
       const b=document.getElementById('adminBookings');b.replaceChildren();const table=document.createElement('table');table.className='admin-table';table.innerHTML='<thead><tr><th>Cliente</th><th>Fecha / hora</th><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead>';const tbody=document.createElement('tbody');(bookings||[]).forEach(x=>{const tr=document.createElement('tr');tr.className='admin-booking-row';tr.dataset.status=x.status;tr.dataset.date=String(x.appointment_date||'');tr.dataset.search=[x.customer_name,x.phone,x.service_name,x.place].join(' ').toLocaleLowerCase('es-AR');const statusLabels={pending:'Pendiente',confirmed:'Confirmado',completed:'Realizado',cancelled:'Cancelado'};const vals=[x.customer_name+' · '+x.phone,x.appointment_date+' · '+String(x.appointment_time).slice(0,5),x.service_name+' · '+x.place,statusLabels[x.status]||x.status];vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===3)td.dataset.status=x.status;tr.append(td);});const td=document.createElement('td');if(x.status==='pending'||x.status==='confirmed'){const btn=document.createElement('button');btn.textContent=x.status==='pending'?'Confirmar':'Marcar realizado';btn.addEventListener('click',async()=>{btn.disabled=true;const next=x.status==='pending'?'confirmed':'completed';const {error}=await supabase.from('appointments').update({status:next}).eq('id',x.id);if(error){say(error.message);btn.disabled=false;}else{say(next==='completed'?'Turno completado. Se acreditó el punto.':'Turno confirmado.');await loadAdminExtras();}});td.append(btn);const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.addEventListener('click',async()=>{if(!confirm('¿Cancelar este turno?'))return;cancel.disabled=true;const {error}=await supabase.from('appointments').update({status:'cancelled'}).eq('id',x.id);if(error){say(error.message);cancel.disabled=false;}else await loadAdminExtras();});td.append(cancel);}else{const state=document.createElement('span');state.className='admin-booking-locked';state.textContent=x.status==='completed'?'✓ Finalizado':'— Sin acciones';td.append(state);}tr.append(td);tbody.append(tr);});table.append(tbody);b.append(table);applyAdminBookingFilters();
       const rb=document.getElementById('adminReviews');rb.replaceChildren();(reviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const ok=document.createElement('button');ok.textContent='Publicar';ok.onclick=async()=>{const {error}=await supabase.from('customer_reviews').update({approved:true}).eq('id',r.id);if(error)say(error.message);else{loadAdminExtras();loadPublicContent();}};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id);if(error)say(error.message);else loadAdminExtras();};row.append(t,ok,del);rb.append(row);});if(!reviews?.length)rb.textContent='No hay opiniones pendientes.';
-      const approvedBox=document.getElementById('adminApprovedReviews');approvedBox.replaceChildren();(approvedReviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const del=document.createElement('button');del.type='button';del.textContent='Retirar opinión';del.addEventListener('click',async()=>{if(!confirm('¿Eliminar definitivamente esta opinión publicada? No se borrarán turnos ni datos del cliente.'))return;del.disabled=true;const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id).eq('approved',true);if(error){say(error.message);del.disabled=false;}else{say('Opinión retirada de la web.');await loadAdminExtras();await loadPublicContent();}});row.append(t,del);approvedBox.append(row);});if(!approvedReviews?.length)approvedBox.textContent='No hay opiniones publicadas.';
       await loadWaitlistAdmin();
     }catch(err){say(err.message||'No se pudo cargar el panel.');}
   }
