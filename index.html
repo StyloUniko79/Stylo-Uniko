@@ -49,6 +49,28 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
 .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){.gallery{grid-template-columns:1fr}.real-photo,.real-photo img{min-height:300px}}
 
+
+/* Panel de administración */
+.admin-link{background:transparent;color:#aaa;border:0;padding:8px 0;cursor:pointer;font:inherit;font-size:.78rem}
+.admin-link:hover{color:var(--red)}
+.admin-overlay{position:fixed;inset:0;z-index:1000;background:#000d;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.admin-overlay.open{display:flex}
+.admin-box{width:min(560px,100%);max-height:90vh;overflow:auto;background:#17171b;border:1px solid #38383f;border-radius:14px;padding:24px;box-shadow:0 20px 70px #0009}
+.admin-box h2{margin:0 0 8px}.admin-box p{color:#b5b5bd;margin:0 0 18px}
+.admin-box label{display:block;margin:13px 0 6px;font-size:.9rem;color:#ddd}
+.admin-box input{width:100%;padding:12px;border:1px solid #444;background:#0b0b0d;color:white;border-radius:7px;font-size:1rem}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.admin-status{margin-top:12px!important;font-size:.9rem;min-height:1.3em}
+.admin-hidden{display:none!important}
+.admin-photo-list{display:grid;gap:9px;margin-top:16px}
+.admin-photo-row{display:flex;align-items:center;gap:10px;background:#101013;padding:9px;border-radius:8px}
+.admin-photo-row img{width:62px;height:48px;object-fit:cover;border-radius:5px}
+.admin-photo-row span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.82rem;color:#ddd}
+.admin-photo-row button,.admin-secondary{border:1px solid #555;background:#222;color:#fff;padding:9px 12px;border-radius:6px;cursor:pointer}
+.admin-close{float:right;border:0;background:none;color:#bbb;font-size:1.5rem;cursor:pointer}
+.admin-divider{border:0;border-top:1px solid #333;margin:20px 0}
+@media(max-width:500px){.admin-box{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -103,6 +125,210 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
  <a class="btn primary" href="https://www.instagram.com/StyloUniko.79/" target="_blank" rel="noopener">CONSULTAR POR INSTAGRAM</a>
 </div></div></section>
 </main>
-<footer><div class="wrap footer-inner"><span><strong>STYLO UNIKO</strong> · Barbería</span><span>© 2026 · Todos los derechos reservados</span></div></footer>
+<footer><div class="wrap footer-inner"><span><strong>STYLO UNIKO</strong> · Barbería</span><span>© 2026 · Todos los derechos reservados</span>
+<button class="admin-link" id="openAdmin" type="button">ADMIN</button></div></footer>
+
+<div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+ <div class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <button class="admin-close" id="closeAdmin" type="button" aria-label="Cerrar">×</button>
+  <h2 id="adminTitle">Panel de administración</h2>
+  <p id="adminIntro">Ingresá con el correo y la contraseña de tu cuenta.</p>
+
+  <form id="adminLogin">
+   <label for="adminEmail">Correo electrónico</label>
+   <input id="adminEmail" type="email" autocomplete="username" required placeholder="tu correo">
+   <label for="adminPassword">Contraseña</label>
+   <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Tu contraseña">
+   <div class="admin-actions"><button class="btn primary" type="submit">INICIAR SESIÓN</button></div>
+  </form>
+
+  <div id="adminDashboard" class="admin-hidden">
+   <p>Sesión iniciada. Desde acá podés agregar fotos al portfolio de la página.</p>
+   <hr class="admin-divider">
+   <h3>Agregar trabajo</h3>
+   <label for="photoUrl">URL de la imagen</label>
+   <input id="photoUrl" type="url" placeholder="https://..." inputmode="url">
+   <label for="photoTitle">Nombre del corte</label>
+   <input id="photoTitle" type="text" maxlength="70" placeholder="Ej. Degradado bajo">
+   <div class="admin-actions"><button class="btn primary" id="addPhoto" type="button">AGREGAR FOTO</button><button class="admin-secondary" id="logoutAdmin" type="button">CERRAR SESIÓN</button></div>
+   <hr class="admin-divider">
+   <h3>Fotos agregadas</h3>
+   <div id="adminPhotoList" class="admin-photo-list"></div>
+  </div>
+  <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+ </div>
+</div>
+
+
+<!-- Supabase: reemplazá solamente estas dos configuraciones por los datos públicos de tu proyecto. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://rgjncsuhrucekfiwytei.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_6mpTIe1amvgHcWtmE-09Dw_GivB5b4i";
+  const overlay = document.getElementById("adminOverlay");
+  const loginForm = document.getElementById("adminLogin");
+  const dashboard = document.getElementById("adminDashboard");
+  const intro = document.getElementById("adminIntro");
+  const status = document.getElementById("adminStatus");
+  const photoList = document.getElementById("adminPhotoList");
+  const gallery = document.querySelector("#trabajos .gallery");
+  let supabase = null;
+
+  const say = (message) => { status.textContent = message || ""; };
+  const open = () => {
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    say("");
+    if (!supabase) say("Falta configurar la URL y la clave pública de Supabase en el archivo.");
+  };
+  const close = () => {
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+  };
+
+  document.getElementById("openAdmin").addEventListener("click", open);
+  document.getElementById("closeAdmin").addEventListener("click", close);
+  overlay.addEventListener("click", (event) => { if (event.target === overlay) close(); });
+
+  if (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PEGAR_") && !SUPABASE_ANON_KEY.includes("PEGAR_")) {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+
+  function showSession(session) {
+    const signedIn = Boolean(session);
+    loginForm.classList.toggle("admin-hidden", signedIn);
+    dashboard.classList.toggle("admin-hidden", !signedIn);
+    intro.textContent = signedIn ? "Administrá el portfolio de STYLO UNIKO." : "Ingresá con el correo y la contraseña de tu cuenta.";
+    if (signedIn) loadPhotos();
+  }
+
+  async function requireAdmin() {
+    if (!supabase) throw new Error("Configurá primero la URL y la clave pública de Supabase.");
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError || !user) throw new Error("Iniciá sesión para continuar.");
+    const { data, error } = await supabase.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    if (!data) {
+      await supabase.auth.signOut();
+      showSession(null);
+      throw new Error("Esta cuenta todavía no tiene permisos de administrador. Revisá el SQL de configuración.");
+    }
+    return user;
+  }
+
+  function renderPortfolioPhoto(photo) {
+    if (!gallery || document.querySelector('[data-supabase-photo="' + photo.id + '"]')) return;
+    const article = document.createElement("article");
+    article.className = "photo real-photo";
+    article.dataset.supabasePhoto = photo.id;
+    const img = document.createElement("img");
+    img.src = photo.image_url;
+    img.alt = photo.title || "Trabajo de barbería";
+    img.loading = "lazy";
+    const caption = document.createElement("div");
+    caption.className = "photo-caption";
+    const strong = document.createElement("strong");
+    strong.textContent = photo.title || "Trabajo realizado";
+    const small = document.createElement("span");
+    small.textContent = "STYLO UNIKO · Trabajo realizado";
+    caption.append(strong, small);
+    article.append(img, caption);
+    gallery.append(article);
+  }
+
+  async function loadPublicPhotos() {
+    if (!supabase || !gallery) return;
+    const { data, error } = await supabase.from("portfolio_photos").select("id,title,image_url").order("created_at", { ascending: false });
+    if (!error && data) data.forEach(renderPortfolioPhoto);
+  }
+
+  async function loadPhotos() {
+    try {
+      await requireAdmin();
+      const { data, error } = await supabase.from("portfolio_photos").select("id,title,image_url,created_at").order("created_at", { ascending: false });
+      if (error) throw error;
+      photoList.replaceChildren();
+      (data || []).forEach(photo => {
+        renderPortfolioPhoto(photo);
+        const row = document.createElement("div");
+        row.className = "admin-photo-row";
+        const img = document.createElement("img");
+        img.src = photo.image_url;
+        img.alt = "";
+        const label = document.createElement("span");
+        label.textContent = photo.title || photo.image_url;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "Eliminar";
+        del.addEventListener("click", async () => {
+          if (!confirm("¿Eliminar esta foto del portfolio?")) return;
+          const { error: deleteError } = await supabase.from("portfolio_photos").delete().eq("id", photo.id);
+          if (deleteError) return say(deleteError.message);
+          document.querySelector('[data-supabase-photo="' + photo.id + '"]')?.remove();
+          row.remove();
+          say("Foto eliminada.");
+        });
+        row.append(img, label, del);
+        photoList.append(row);
+      });
+    } catch (error) {
+      say(error.message || "No se pudieron cargar las fotos.");
+    }
+  }
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!supabase) return say("Falta configurar la URL y la clave pública de Supabase en el archivo.");
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+    say("Ingresando...");
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return say(error.message);
+    try {
+      await requireAdmin();
+      showSession(data.session);
+      say("Sesión iniciada correctamente.");
+      loginForm.reset();
+    } catch (err) {
+      say(err.message || "La cuenta no tiene permisos de administrador.");
+    }
+  });
+
+  document.getElementById("addPhoto").addEventListener("click", async () => {
+    try {
+      await requireAdmin();
+      const image_url = document.getElementById("photoUrl").value.trim();
+      const title = document.getElementById("photoTitle").value.trim();
+      if (!image_url) return say("Pegá el enlace de una imagen.");
+      if (!/^https:\/\/.+/i.test(image_url)) return say("La imagen debe tener un enlace HTTPS.");
+      const { data, error } = await supabase.from("portfolio_photos").insert({ image_url, title }).select().single();
+      if (error) throw error;
+      renderPortfolioPhoto(data);
+      document.getElementById("photoUrl").value = "";
+      document.getElementById("photoTitle").value = "";
+      say("Foto agregada al portfolio.");
+      loadPhotos();
+    } catch (error) {
+      say(error.message || "No se pudo agregar la foto.");
+    }
+  });
+
+  document.getElementById("logoutAdmin").addEventListener("click", async () => {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signOut();
+    if (error) return say(error.message);
+    showSession(null);
+    say("Sesión cerrada.");
+  });
+
+  if (supabase) {
+    loadPublicPhotos();
+    supabase.auth.getSession().then(({ data }) => showSession(data.session));
+    supabase.auth.onAuthStateChange((_event, session) => showSession(session));
+  }
+})();
+</script>
+
 </body>
 </html>
