@@ -77,39 +77,31 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
 @media(max-width:700px){.admin-service-add{grid-template-columns:1fr!important}.booking-grid,.price-list,.reviews-grid{grid-template-columns:1fr}.admin-table{display:block;overflow-x:auto}.admin-stats{grid-template-columns:1fr 1fr}}
 
 
-/* STYLO UNIKO · administración renovada */
-.admin-overlay{background:rgba(18,12,17,.78);backdrop-filter:blur(9px);padding:14px}
-.admin-box{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#fffaf8 0%,#f7eef1 100%);color:#30232b;border:1px solid #ead5dc;border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 28px 90px rgba(17,8,14,.42)}
-.admin-box h2{font-family:Georgia,serif;font-size:clamp(1.65rem,4vw,2.15rem);letter-spacing:-.035em;color:#4b2639;margin:0 42px 8px 0}
-.admin-box h2:after{content:"✦";color:#b77b91;font-family:Arial,sans-serif;font-size:.8em;margin-left:10px}
-.admin-box h3{color:#603448;font-size:1.02rem;letter-spacing:.01em;margin:22px 0 13px;padding:11px 14px;background:linear-gradient(90deg,#f0dce4,#f8edf1 72%,transparent);border-left:3px solid #a85e7b;border-radius:0 12px 12px 0}
-.admin-box p{color:#806b76;line-height:1.55}
-.admin-box label{color:#694b5a;font-weight:650;font-size:.86rem;margin:13px 0 6px}
-.admin-box input,.admin-box select,.admin-box textarea{width:100%;padding:12px 14px;border:1px solid #e3cbd5;background:#fffdfd;color:#382a32;border-radius:12px;font-size: .96rem;outline:none;transition:border-color .2s,box-shadow .2s}
-.admin-box input:focus,.admin-box select:focus,.admin-box textarea:focus{border-color:#b46d89;box-shadow:0 0 0 3px rgba(180,109,137,.14)}
-.admin-actions{gap:10px;margin-top:18px}
-.admin-box .btn.primary,.admin-box .admin-secondary,.admin-photo-row button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,#7c3e59,#a85f7d);color:#fff;font-weight:750;letter-spacing:.025em;box-shadow:0 5px 14px rgba(124,62,89,.16);cursor:pointer;transition:transform .18s,filter .18s}
-.admin-box .btn.primary:hover,.admin-box .admin-secondary:hover,.admin-photo-row button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.admin-box #logoutAdmin{background:#eadce2;color:#684254;box-shadow:none}
-.admin-close{width:36px;height:36px;display:grid;place-items:center;float:right;border-radius:50%;background:#f0dfe6;color:#70465a;font-size:1.5rem}
-.admin-divider{border:0;border-top:1px solid #ead6de;margin:24px 0}
-.admin-photo-list{gap:10px}
-.admin-photo-row{background:#fff;border:1px solid #ead9e0;padding:10px;border-radius:14px;box-shadow:0 4px 14px rgba(73,39,55,.045)}
-.admin-photo-row img{width:68px;height:58px;border-radius:10px}
-.admin-photo-row span{color:#624b57;font-weight:600}
-.admin-photo-row button{padding:8px 11px;background:#f3e4e9;color:#81465f;box-shadow:none}
-#adminDashboard{padding-top:4px}
-#adminDashboard>p:first-child{padding:13px 15px;background:#f3e5eb;border:1px solid #ead3dd;border-radius:14px;color:#684457}
-#adminPrices>*,#adminClubMembers>*,#adminWaitlist>*,#adminBookings>*,#adminReviews>*,#adminExpenses>*,#adminReferrals>*{border-radius:12px}
-#adminDashboard .admin-stats{gap:12px}
-#adminDashboard .admin-stats>*{background:linear-gradient(145deg,#fff,#f5e8ed)!important;border:1px solid #ead4dd!important;border-radius:16px!important;padding:16px!important;box-shadow:0 5px 16px rgba(73,39,55,.05)}
-#adminDashboard table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #ead8df;border-radius:14px;overflow:hidden}
-#adminDashboard th{background:#f0dfe6;color:#684254;text-align:left;padding:11px;font-size:.82rem}
-#adminDashboard td{padding:11px;border-top:1px solid #f0e3e8;color:#55434c;font-size:.9rem}
-#adminDashboard button:not(.btn){cursor:pointer}
-.admin-status{padding:10px 13px;background:#f2e4e9;color:#75445b;border-radius:12px}
-@media(max-width:600px){.admin-overlay{align-items:flex-start;padding:8px}.admin-box{max-height:96vh;border-radius:19px;padding:17px}.admin-box h3{margin-top:18px}.admin-service-add{grid-template-columns:1fr!important}.admin-photo-row{flex-wrap:wrap}.admin-photo-row span{flex-basis:calc(100% - 90px)}}
-
+/* STYLO UNIKO · identidad visual unificada */
+:root{--bg:#09090b;--panel:#151519;--red:#ed1c24;--white:#f8f8fa;--muted:#b8b8c0}
+.admin-overlay{background:rgba(3,3,5,.84);backdrop-filter:blur(12px)}
+.admin-box{background:linear-gradient(150deg,#19191f 0%,#101014 100%);color:#f7f7f8;border:1px solid #393941;border-radius:22px;box-shadow:0 28px 90px #000b}
+.admin-box h2{font-family:Arial,Helvetica,sans-serif;color:#fff;font-size:clamp(1.6rem,4vw,2.15rem);font-weight:900;letter-spacing:-.04em}
+.admin-box h2:after{content:' ✦';color:var(--red)}
+.admin-box h3{color:#fff;background:linear-gradient(90deg,#ed1c2429,#ed1c2408 78%,transparent);border-left:3px solid var(--red);border-radius:0 12px 12px 0;padding:11px 14px}
+.admin-box p{color:#b8b8c0}.admin-box label{color:#eee;font-weight:700}
+.admin-box input,.admin-box select,.admin-box textarea{background:#09090c;color:#fff;border:1px solid #414149;border-radius:11px}
+.admin-box input:focus,.admin-box select:focus,.admin-box textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #ed1c2426}
+.admin-box .btn.primary,.admin-box .admin-secondary,.admin-photo-row button{background:linear-gradient(135deg,#c90f18,#f02730);color:#fff;border:1px solid #ff4a50;border-radius:11px;box-shadow:0 7px 20px #ed1c2426;font-weight:800}
+.admin-box #logoutAdmin{background:#25252c;color:#fff;border:1px solid #484850;box-shadow:none}
+.admin-close{background:#29292f;color:#fff;border:1px solid #444;border-radius:50%}
+.admin-divider{border-top:1px solid #36363e}.admin-photo-row{background:#101014;border:1px solid #36363e;border-radius:13px}.admin-photo-row span{color:#eee}
+.admin-photo-row button{padding:8px 11px}#adminDashboard>p:first-child{background:#ed1c2414;border:1px solid #ed1c2445;border-radius:12px;color:#eee;padding:13px}
+#adminDashboard .admin-stats>*{background:linear-gradient(145deg,#202026,#131317)!important;border:1px solid #393941!important;border-radius:15px!important;box-shadow:0 8px 22px #0004}
+#adminDashboard table{background:#111115;border:1px solid #383840;border-radius:13px}#adminDashboard th{background:#ed1c2422;color:#fff}#adminDashboard td{color:#e8e8eb;border-top:1px solid #303038}
+.admin-status{background:#ed1c241a;color:#fff;border:1px solid #ed1c2440;border-radius:11px}
+/* portal cliente */
+#club .booking-card,.client-panel{background:linear-gradient(145deg,#1b1b21,#101014);border:1px solid #3a3a43;border-radius:18px;box-shadow:0 14px 35px #0005}
+.client-panel{padding:clamp(18px,4vw,28px);margin-top:20px}.client-card{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 10%,#ed1c2455,transparent 38%),linear-gradient(135deg,#24242b,#09090c 75%);border:1px solid #55515a;border-radius:20px;padding:24px;min-height:205px;box-shadow:0 15px 40px #0008}
+.client-card:after{content:'SU';position:absolute;right:18px;bottom:-28px;font-size:8rem;font-weight:1000;color:#ffffff0a;letter-spacing:-10px}.client-card>*{position:relative;z-index:1}.client-card .card-brand{font-weight:1000;letter-spacing:3px;color:#fff}.client-card .card-number{font-size:1.15rem;letter-spacing:2px;font-weight:800;margin-top:24px}.client-card .card-name{font-size:1.1rem;font-weight:800;margin-top:8px}.client-card .card-points{color:#ff555b;font-size:1.35rem;font-weight:900;margin-top:12px}.client-qr{position:absolute!important;right:18px;top:62px;width:76px;height:76px;background:#fff;padding:5px;border-radius:8px}.client-qr img,.client-qr canvas{width:66px!important;height:66px!important}
+.client-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.client-metric{background:#0d0d11;border:1px solid #33333b;border-radius:13px;padding:14px}.client-metric b{display:block;color:#ff454c;font-size:1.4rem}.client-muted{color:#b9b9c2;font-size:.9rem}.client-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.client-panel input{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#09090c;color:#fff;margin:5px 0 12px}.client-panel button{cursor:pointer}.client-panel .client-btn{background:linear-gradient(135deg,#c90f18,#f02730);color:white;border:1px solid #ff4a50;padding:11px 15px;border-radius:10px;font-weight:800}.client-panel .client-alt{background:#24242a;color:#fff;border:1px solid #484850;padding:11px 15px;border-radius:10px;font-weight:700}
+@media(max-width:600px){.client-grid{grid-template-columns:1fr}.client-card{min-height:190px;padding:19px}}
+@media print{body *{visibility:hidden!important}#club .client-card,#club .client-card *{visibility:visible!important}#club .client-card{position:fixed!important;left:0!important;top:0!important;width:85.6mm!important;height:54mm!important;min-height:54mm!important;margin:0!important;border-radius:4mm!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-shadow:none!important} @page{size:90mm 60mm;margin:2mm}}
 </style>
 </head>
 <body>
@@ -160,7 +152,10 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
  </div>
 </div></section>
 <section id="transformaciones"><div class="wrap"><div class="section-head"><small>CAMBIOS REALES</small><h2>Transformaciones</h2><p>Antes y después de cada cambio de estilo.</p></div><div class="gallery" id="transformationsGallery"><p class="note">Próximamente, transformaciones.</p></div></div></section>
-<section id="club"><div class="wrap"><div class="section-head"><small>CLIENTES STYLO</small><h2>Club STYLO</h2><p>Sumá 1 punto por cada corte realizado. Canjeá tus puntos por descuentos.</p></div><div class="booking-card"><label for="clubPhone">Consultá tus puntos con tu WhatsApp</label><input id="clubPhone" type="tel" placeholder="Tu número de WhatsApp"><button class="btn primary" id="checkClub" type="button">CONSULTAR PUNTOS</button><p id="clubResult" class="booking-status" aria-live="polite">5 puntos: 50% OFF · 10 puntos: 75% OFF.</p></div></div></section>
+<section id="club"><div class="wrap"><div class="section-head"><small>CLIENTES STYLO</small><h2>Club STYLO</h2><p>Tu tarjeta, tus puntos y tus beneficios. Información privada: solo vos y STYLO UNIKO pueden verla.</p></div>
+<div class="client-panel" id="clientAuthPanel"><div id="clientAuthForms"><div class="client-grid"><div><h3>Ingresar con correo</h3><label for="clientEmail">Correo electrónico</label><input id="clientEmail" type="email" autocomplete="email" placeholder="tu@email.com"><label for="clientPassword">Contraseña</label><input id="clientPassword" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><label for="clientName">Nombre (para crear cuenta)</label><input id="clientName" type="text" maxlength="70" placeholder="Tu nombre"><label for="clientPhone">WhatsApp con código de país</label><input id="clientPhone" type="tel" placeholder="+54911..."> <div class="client-actions"><button class="client-btn" id="clientEmailLogin" type="button">ENTRAR</button><button class="client-alt" id="clientEmailSignup" type="button">CREAR CUENTA</button></div></div>
+<div><h3>Ingresar con teléfono</h3><p class="client-muted">Te enviamos un código SMS para verificar que el número sea tuyo.</p><label for="clientSmsPhone">Número de teléfono</label><input id="clientSmsPhone" type="tel" placeholder="+54911..." autocomplete="tel"><button class="client-btn" id="clientSendOtp" type="button">ENVIAR CÓDIGO SMS</button><label for="clientOtp">Código recibido</label><input id="clientOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="Código de 6 dígitos"><button class="client-alt" id="clientVerifyOtp" type="button">VERIFICAR Y ENTRAR</button></div></div><p id="clientAuthStatus" class="client-muted" role="status" aria-live="polite"></p></div>
+<div id="clientAccount" class="admin-hidden"><div class="client-card"><div class="card-brand">STYLO UNIKO <span style="color:#ff454c">· CLUB</span></div><div class="card-number" id="clientCardNumber">SOCIO STYLO</div><div class="client-qr" id="clientQr" aria-label="Código QR de acceso al Club STYLO"></div><div class="card-name" id="clientCardName">CLIENTE</div><div class="card-points" id="clientCardPoints">0 PUNTOS</div></div><div class="client-grid" style="margin-top:14px"><div class="client-metric"><b id="clientDiscount">0%</b><span class="client-muted">Descuento disponible</span></div><div class="client-metric"><b id="clientNextReward">5</b><span class="client-muted">Puntos para el próximo beneficio</span></div></div><p class="client-muted" id="clientAccountInfo"></p><div class="client-actions"><button class="client-alt" id="clientPrintCard" type="button">IMPRIMIR TARJETA FÍSICA</button><button class="client-alt" id="clientLinkPhone" type="button">VINCULAR / VERIFICAR TELÉFONO</button><button class="client-alt" id="clientLogout" type="button">CERRAR SESIÓN</button></div><div id="clientLinkPhoneBox" class="admin-hidden"><label for="clientLinkPhoneInput">Tu teléfono con código de país</label><input id="clientLinkPhoneInput" type="tel" placeholder="+54911..."><button class="client-btn" id="clientLinkPhoneSend" type="button">ENVIAR VERIFICACIÓN</button><label for="clientLinkPhoneCode">Código SMS</label><input id="clientLinkPhoneCode" inputmode="numeric" placeholder="Código de 6 dígitos"><button class="client-alt" id="clientLinkPhoneVerify" type="button">CONFIRMAR TELÉFONO</button></div></div></div></div></section>
 
 <section id="reservas"><div class="wrap">
  <div class="section-head"><small>TURNOS</small><h2>Reservá tu lugar</h2><p>Atención todos los días de 10:00 a 20:30. Dejamos hasta 1 hora y media entre turnos para contemplar traslados a domicilio.</p></div>
@@ -219,7 +214,7 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
    <div id="adminPhotoList" class="admin-photo-list"></div>
    <hr class="admin-divider"><h3>Servicios y precios</h3><p class="note">Cada servicio tiene su propio precio. Solo vos podés editar esta sección.</p><div id="adminPrices"></div><button class="admin-secondary" id="savePrices" type="button">GUARDAR PRECIOS</button><div class="admin-service-add" style="display:grid;grid-template-columns:1fr 120px auto;gap:8px;margin-top:12px"><input id="newServiceName" maxlength="60" placeholder="Nuevo servicio"><input id="newServicePrice" type="number" min="0" step="1" placeholder="Precio"><button class="admin-secondary" id="addService" type="button">AGREGAR</button></div>
    <hr class="admin-divider"><h3>Transformaciones antes y después</h3><label for="beforeUrl">URL foto ANTES</label><input id="beforeUrl" type="url" placeholder="https://..."><label for="afterUrl">URL foto DESPUÉS</label><input id="afterUrl" type="url" placeholder="https://..."><label for="transformationTitle">Nombre del cambio</label><input id="transformationTitle" maxlength="70" placeholder="Ej. Degradado + diseño"><button class="admin-secondary" id="addTransformation" type="button">PUBLICAR TRANSFORMACIÓN</button><div id="adminTransformations" class="admin-photo-list"></div>
-   <hr class="admin-divider"><h3>Socios Club STYLO</h3><div id="adminClubMembers"></div><hr class="admin-divider"><h3>Lista de espera</h3><div id="adminWaitlist"></div>
+   <hr class="admin-divider"><h3>Socios Club STYLO</h3><div id="adminClubMembers"></div><h3>Tarjetas privadas de clientes</h3><div id="adminCustomerCards" class="admin-photo-list"></div><hr class="admin-divider"><h3>Lista de espera</h3><div id="adminWaitlist"></div>
    <hr class="admin-divider"><h3>Estadísticas y ganancias</h3><div class="admin-stats" id="adminStats"></div>
    <hr class="admin-divider"><h3>Registrar gasto</h3><label for="expenseDescription">Concepto</label><input id="expenseDescription" maxlength="100" placeholder="Ej. Productos, herramientas, traslado"><label for="expenseAmount">Importe ($)</label><input id="expenseAmount" type="number" min="1" step="1" placeholder="Ej. 5000"><button class="admin-secondary" id="addExpense" type="button">GUARDAR GASTO</button><div id="adminExpenses" class="admin-photo-list"></div>
    <hr class="admin-divider"><h3>Referidos completados</h3><div id="adminReferrals" class="admin-photo-list"></div>
@@ -233,6 +228,7 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
 
 <!-- Supabase: reemplazá solamente estas dos configuraciones por los datos públicos de tu proyecto. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (() => {
   const SUPABASE_URL = "https://rgjncsuhrucekfiwytei.supabase.co";
@@ -266,12 +262,23 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
     supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   }
 
+  async function loadAdminCustomerCards(){
+    try {
+      await requireAdmin();
+      const host=document.getElementById('adminCustomerCards');if(!host)return;
+      const {data,error}=await supabase.from('customer_profiles').select('id,display_name,phone,card_number,created_at').order('created_at',{ascending:false});
+      host.replaceChildren();if(error)throw error;
+      (data||[]).forEach(c=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=(c.display_name||'Socio')+' · '+c.card_number+' · '+(c.phone||'Teléfono no vinculado');row.append(t);host.append(row);});
+      if(!data?.length)host.textContent='Todavía no hay cuentas de clientes.';
+    }catch(e){const host=document.getElementById('adminCustomerCards');if(host)host.textContent='Las tarjetas aparecerán cuando ejecutes la actualización SQL.';}
+  }
+
   function showSession(session) {
     const signedIn = Boolean(session);
     loginForm.classList.toggle("admin-hidden", signedIn);
     dashboard.classList.toggle("admin-hidden", !signedIn);
     intro.textContent = signedIn ? "Administrá fotos, precios, turnos, clientes, reseñas y ganancias de STYLO UNIKO." : "Ingresá con el correo y la contraseña de tu cuenta.";
-    if (signedIn) { loadPhotos(); loadAdminExtras(); }
+    if (signedIn) { loadPhotos(); loadAdminExtras(); loadAdminCustomerCards(); }
   }
 
   async function requireAdmin() {
@@ -393,7 +400,7 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
   }
   document.getElementById('bookingService').addEventListener('change',refreshPricePreview);
   document.getElementById('bookingPhone').addEventListener('blur',refreshPricePreview);
-  document.getElementById('checkClub').addEventListener('click',async()=>{const phone=document.getElementById('clubPhone').value.trim();const out=document.getElementById('clubResult');if(phone.length<6){out.textContent='Ingresá un WhatsApp válido.';return;}const {data,error}=await supabase.rpc('get_club_points',{p_phone:phone});if(error){out.textContent='No se pudieron consultar los puntos. Ejecutá el SQL actualizado.';return;}const pts=Number(data||0),pct=pts>=10?75:pts>=5?50:0;out.textContent=`Tenés ${pts} puntos. ${pct?`Tu próximo corte tiene ${pct}% de descuento.`:`Te faltan ${pts<5?5-pts:10-pts} puntos para tu próximo descuento.`}`;});
+  // La consulta pública por teléfono se reemplazó por el portal privado de socios.
   document.getElementById('joinWaitlist').addEventListener('click',async()=>{const out=document.getElementById('waitlistStatus');const name=document.getElementById('bookingName').value.trim(),phone=document.getElementById('bookingPhone').value.trim(),service=document.getElementById('bookingService').value,date=document.getElementById('bookingDate').value,time=bookingTime.value||null;if(!name||phone.length<6||!date){out.textContent='Completá nombre, WhatsApp y día para anotarte.';return;}const {error}=await supabase.rpc('join_waitlist',{p_name:name,p_phone:phone,p_service:service,p_date:date,p_time:time});out.textContent=error?error.message:'Listo. Te anotamos y te contactamos si se libera un turno.';});
   async function loadTransformations(){if(!supabase)return;const {data,error}=await supabase.from('transformations').select('*').order('created_at',{ascending:false});if(error)return;const gal=document.getElementById('transformationsGallery');gal.replaceChildren();(data||[]).forEach(x=>{const card=document.createElement('article');card.className='service';const h=document.createElement('h3');h.textContent=x.title;const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px';[['ANTES',x.before_url],['DESPUÉS',x.after_url]].forEach(([label,url])=>{const box=document.createElement('div');const img=document.createElement('img');img.src=url;img.alt=label;img.style.cssText='width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px';const cap=document.createElement('small');cap.textContent=label;box.append(img,cap);row.append(box);});card.append(h,row);gal.append(card);});if(!data?.length)gal.textContent='Próximamente, transformaciones.';const adminBox=document.getElementById('adminTransformations');if(adminBox&&!dashboard.classList.contains('admin-hidden')){adminBox.replaceChildren();(data||[]).forEach(x=>{const r=document.createElement('div');r.className='admin-photo-row';const t=document.createElement('span');t.textContent=x.title;const d=document.createElement('button');d.textContent='Eliminar';d.onclick=async()=>{if(!confirm('¿Eliminar esta transformación?'))return;const {error}=await supabase.from('transformations').delete().eq('id',x.id);if(error)say(error.message);else loadTransformations();};r.append(t,d);adminBox.append(r);});if(!data?.length)adminBox.textContent='Todavía no publicaste transformaciones.';}}
   document.getElementById('addTransformation').addEventListener('click',async()=>{try{await requireAdmin();const before_url=document.getElementById('beforeUrl').value.trim(),after_url=document.getElementById('afterUrl').value.trim(),title=document.getElementById('transformationTitle').value.trim();if(!before_url.startsWith('http')||!after_url.startsWith('http')||!title)throw new Error('Completá título y las dos URL de imagen.');const {error}=await supabase.from('transformations').insert({before_url,after_url,title});if(error)throw error;['beforeUrl','afterUrl','transformationTitle'].forEach(id=>document.getElementById(id).value='');say('Transformación publicada.');await loadTransformations();}catch(e){say(e.message);}});
@@ -486,6 +493,44 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
     supabase.auth.getSession().then(({ data }) => showSession(data.session));
     supabase.auth.onAuthStateChange((_event, session) => showSession(session));
   }
+})();
+</script>
+
+
+<script>
+(() => {
+ const URL='https://rgjncsuhrucekfiwytei.supabase.co';
+ const KEY='sb_publishable_6mpTIe1amvgHcWtmE-09Dw_GivB5b4i';
+ if(!window.supabase||!URL||!KEY)return;
+ const db=window.supabase.createClient(URL,KEY,{auth:{storageKey:'stylo-uniko-customer-auth'}});
+ const $=id=>document.getElementById(id);
+ const status=m=>{if($('clientAuthStatus'))$('clientAuthStatus').textContent=m||''};
+ const digits=v=>(v||'').replace(/\D/g,'');
+ function renderAccount(profile,points){
+   $('clientAuthForms').classList.add('admin-hidden');$('clientAccount').classList.remove('admin-hidden');
+   const pts=Number(points||0),discount=pts>=10?75:pts>=5?50:0,next=pts<5?5-pts:pts<10?10-pts:0;
+   $('clientCardNumber').textContent=profile.card_number||'SOCIO STYLO';$('clientCardName').textContent=(profile.display_name||'SOCIO STYLO').toUpperCase();$('clientCardPoints').textContent=pts+' PUNTOS';$('clientDiscount').textContent=discount+'%';const qr=$('clientQr');if(qr&&window.QRCode){qr.replaceChildren();new QRCode(qr,{text:location.origin+location.pathname+'?socio='+encodeURIComponent(profile.card_number)+'#club',width:66,height:66,colorDark:'#09090b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}$('clientNextReward').textContent=next===0?'BENEFICIO ACTIVO':next;$('clientAccountInfo').textContent='Tu tarjeta es privada. El número de socio también identifica tu tarjeta física.';
+ }
+ async function ensureProfile(user,extra={}){
+   const meta=user.user_metadata||{};
+   const payload={id:user.id,display_name:extra.display_name||meta.full_name||meta.name||user.phone||user.email||'Socio STYLO',phone:extra.phone||user.phone||null};
+   const {error}=await db.from('customer_profiles').insert(payload);if(error && error.code!=='23505')throw error;
+   const {data:profile,error:pe}=await db.from('customer_profiles').select('id,display_name,phone,card_number').eq('id',user.id).single();if(pe)throw pe;
+   const {data:card,error:ce}=await db.rpc('get_my_club_card');if(ce)throw ce;
+   renderAccount(profile,card?.points||0);
+ }
+ async function current(){const {data}=await db.auth.getSession();if(data.session?.user){try{await ensureProfile(data.session.user)}catch(e){status(e.message)}}}
+ $('clientEmailLogin').onclick=async()=>{try{status('Ingresando...');const {data,error}=await db.auth.signInWithPassword({email:$('clientEmail').value.trim(),password:$('clientPassword').value});if(error)throw error;await ensureProfile(data.user);status('Sesión iniciada.')}catch(e){status(e.message||'No se pudo iniciar sesión.')}};
+ $('clientEmailSignup').onclick=async()=>{try{const email=$('clientEmail').value.trim(),password=$('clientPassword').value,name=$('clientName').value.trim(),phone=$('clientPhone').value.trim();if(!name)throw Error('Ingresá tu nombre.');if(password.length<8)throw Error('La contraseña debe tener al menos 8 caracteres.');if(phone&&digits(phone).length<10)throw Error('Ingresá el teléfono con código de país, por ejemplo +54911...');status('Creando cuenta...');const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});if(error)throw error;if(data.session){await ensureProfile(data.user,{display_name:name,phone});status('Cuenta creada.')}else status('Cuenta creada. Revisá tu correo para confirmar el registro; después iniciá sesión.');}catch(e){status(e.message||'No se pudo crear la cuenta.')}};
+ $('clientSendOtp').onclick=async()=>{try{const phone=$('clientSmsPhone').value.trim();if(digits(phone).length<10)throw Error('Ingresá el teléfono con código de país.');status('Enviando código SMS...');const {error}=await db.auth.signInWithOtp({phone,options:{shouldCreateUser:true,data:{full_name:'Socio STYLO'}}});if(error)throw error;status('Código enviado. Revisá tus mensajes.')}catch(e){status(e.message||'No se pudo enviar el SMS.')}};
+ $('clientVerifyOtp').onclick=async()=>{try{const phone=$('clientSmsPhone').value.trim(),token=$('clientOtp').value.trim();if(!token)throw Error('Ingresá el código SMS.');status('Verificando...');const {data,error}=await db.auth.verifyOtp({phone,token,type:'sms'});if(error)throw error;await ensureProfile(data.user,{phone});status('Teléfono verificado. Bienvenido al Club STYLO.')}catch(e){status(e.message||'No se pudo verificar el código.')}};
+ $('clientLinkPhone').onclick=()=>$('clientLinkPhoneBox').classList.toggle('admin-hidden');
+ $('clientLinkPhoneSend').onclick=async()=>{try{const phone=$('clientLinkPhoneInput').value.trim();if(digits(phone).length<10)throw Error('Ingresá el teléfono con código de país.');const {error}=await db.auth.updateUser({phone});if(error)throw error;status('Te enviamos un código para vincular el teléfono.')}catch(e){status(e.message||'No se pudo enviar el código.')}};
+ $('clientLinkPhoneVerify').onclick=async()=>{try{const phone=$('clientLinkPhoneInput').value.trim(),token=$('clientLinkPhoneCode').value.trim();const {data,error}=await db.auth.verifyOtp({phone,token,type:'phone_change'});if(error)throw error;await ensureProfile(data.user,{phone});$('clientLinkPhoneBox').classList.add('admin-hidden');status('Teléfono vinculado correctamente.')}catch(e){status(e.message||'No se pudo verificar el teléfono.')}};
+ $('clientPrintCard').onclick=()=>window.print();
+ $('clientLogout').onclick=async()=>{await db.auth.signOut();$('clientAccount').classList.add('admin-hidden');$('clientAuthForms').classList.remove('admin-hidden');status('Sesión cerrada.');};
+ db.auth.onAuthStateChange((_event,session)=>{if(!session){$('clientAccount').classList.add('admin-hidden');$('clientAuthForms').classList.remove('admin-hidden')}else setTimeout(()=>ensureProfile(session.user).catch(e=>status(e.message)),0)});
+ current();
 })();
 </script>
 
