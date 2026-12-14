@@ -361,6 +361,67 @@ section{padding:48px 0}
  .contact{display:flex;flex-direction:column;align-items:flex-start}
 }
 
+
+/* STYLO ÚNIKO · compactación real de la página pública */
+html{scroll-padding-top:76px}
+.hero{min-height:clamp(300px,52svh,440px)!important;padding:34px 0 40px!important}
+.hero-content{max-width:650px!important}
+.hero p{font-size:1rem!important;line-height:1.5!important;margin:10px 0!important}
+.hero h1{margin:12px 0!important}
+.actions{margin-top:16px!important}
+section{padding:24px 0!important}
+.section-head{margin-bottom:14px!important}
+.section-head h2{font-size:clamp(1.65rem,4vw,2.55rem)!important}
+.section-head p{font-size:.91rem!important;line-height:1.48!important;margin:7px 0 0!important}
+.gallery{gap:10px!important}
+.photo,.real-photo{min-height:165px!important}
+.real-photo img{min-height:165px!important}
+.services{gap:10px!important}
+.service{padding:15px!important}
+.service h3{margin:5px 0 3px!important}
+.service p{font-size:.88rem!important;line-height:1.4!important}
+.booking-grid{gap:12px!important}
+.booking-card,.review-card{padding:15px!important}
+.booking-card label{margin:8px 0 4px!important;font-size:.88rem!important}
+.booking-card input,.booking-card select,.booking-card textarea{padding:9px 10px!important;min-height:40px!important}
+.contact{padding:22px!important}
+.stylo-fold{max-width:1000px;margin:12px auto 0;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:linear-gradient(145deg,#19191f,#101014);overflow:hidden}
+.stylo-fold>summary{cursor:pointer;list-style:none;padding:14px 48px 14px 16px;position:relative;font-weight:900;letter-spacing:.02em;color:#fff}
+.stylo-fold>summary::-webkit-details-marker{display:none}
+.stylo-fold>summary:after{content:'+';position:absolute;right:17px;top:8px;color:#ed1c24;font-size:1.5rem}
+.stylo-fold[open]>summary:after{content:'−'}
+.stylo-fold-content{padding:0 14px 16px}
+.stylo-fold-content .wrap{width:100%}
+@media(max-width:700px){
+ .nav{min-height:58px!important}
+ .hero{min-height:290px!important;padding:28px 0 32px!important}
+ section{padding:19px 0!important}
+ .section-head{margin-bottom:11px!important}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .photo,.real-photo{min-height:138px!important}
+ .real-photo img{min-height:138px!important}
+ .photo-caption{padding:34px 12px 12px!important}
+ .photo-caption strong{font-size:.9rem!important}
+ .photo-caption span{font-size:.72rem!important}
+ .services{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .service{padding:12px!important}
+ .service b{font-size:1.2rem!important}
+ .service h3{font-size:.95rem!important}
+ .service p{font-size:.8rem!important}
+ .booking-grid{grid-template-columns:1fr!important}
+ .booking-card,.review-card{padding:12px!important}
+ .contact{padding:17px!important;gap:12px!important}
+ .stylo-fold{margin-top:9px}
+ .stylo-fold>summary{padding:12px 42px 12px 13px;font-size:.88rem}
+ .stylo-fold-content{padding:0 10px 12px}
+}
+@media(max-width:390px){
+ .hero{min-height:270px!important}
+ .hero h1{font-size:clamp(2.5rem,13vw,3.3rem)!important}
+ .actions .btn{flex:1 1 130px!important;padding:10px 11px!important;font-size:.8rem!important}
+ .photo,.real-photo,.real-photo img{min-height:125px!important}
+}
+
 </style>
 </head>
 <body>
@@ -438,7 +499,7 @@ section{padding:48px 0}
   <article class="service"><b>03</b><h3>Perfilado</h3><p>Detalles y retoques para completar el look.</p><strong class="service-price" data-service="Perfilado">$10.000</strong></article>
  </div>
 </div></section>
-<section id="transformaciones"><div class="wrap"><div class="section-head"><small>CAMBIOS REALES</small><h2>Transformaciones</h2><p>Antes y después de cada cambio de estilo.</p></div><div class="gallery" id="transformationsGallery"><p class="note">Próximamente, transformaciones.</p></div></div></section>
+<section id="transformaciones"><details class="stylo-fold"><summary>VER ANTES Y DESPUÉS</summary><div class="stylo-fold-content"><div class="wrap"><div class="section-head"><small>CAMBIOS REALES</small><h2>Transformaciones</h2><p>Antes y después de cada cambio de estilo.</p></div><div class="gallery" id="transformationsGallery"><p class="note">Próximamente, transformaciones.</p></div></div></div></div></details></section>
 <section id="club"><div class="wrap"><div class="section-head"><small>CLIENTES STYLO</small><h2>Club STYLO</h2><p>Tu tarjeta, tus puntos y tus beneficios. Información privada: solo vos y STYLO UNIKO pueden verla.</p></div>
 <div class="client-panel" id="clientAuthPanel"><div id="clientAuthForms"><div class="client-grid"><div><h3>Ingresar con correo</h3><label for="clientEmail">Correo electrónico</label><input id="clientEmail" type="email" autocomplete="email" placeholder="tu@email.com"><label for="clientPassword">Contraseña</label><input id="clientPassword" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><label for="clientName">Nombre (para crear cuenta)</label><input id="clientName" type="text" maxlength="70" placeholder="Tu nombre"><label for="clientPhone">WhatsApp con código de país</label><input id="clientPhone" type="tel" placeholder="+54911..."> <div class="client-actions"><button class="client-btn" id="clientEmailLogin" type="button">ENTRAR</button><button class="client-alt" id="clientEmailSignup" type="button">CREAR CUENTA</button></div></div>
 <div><h3>Ingresar con teléfono</h3><p class="client-muted">Te enviamos un código SMS para verificar que el número sea tuyo.</p><label for="clientSmsPhone">Número de teléfono</label><input id="clientSmsPhone" type="tel" placeholder="+54911..." autocomplete="tel"><button class="client-btn" id="clientSendOtp" type="button">ENVIAR CÓDIGO SMS</button><label for="clientOtp">Código recibido</label><input id="clientOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="Código de 6 dígitos"><button class="client-alt" id="clientVerifyOtp" type="button">VERIFICAR Y ENTRAR</button></div></div><p id="clientAuthStatus" class="client-muted" role="status" aria-live="polite"></p></div>
@@ -465,11 +526,11 @@ section{padding:48px 0}
   <hr class="admin-divider"><h3>¿No encontraste horario?</h3><p class="note">Anotate en la lista de espera y te avisamos si se libera un lugar.</p><button class="admin-secondary" id="joinWaitlist" type="button">SUMARME A LA LISTA DE ESPERA</button><p id="waitlistStatus" class="booking-status"></p>
  </form><div class="booking-card"><h3>¿Preferís coordinar por WhatsApp?</h3><p>También podés escribirme directamente. Los turnos a domicilio se coordinan según la zona.</p><a class="btn primary" href="https://wa.me/5491125999561" target="_blank" rel="noopener">ESCRIBIR POR WHATSAPP</a><p class="note">Los turnos quedan solicitados y sujetos a confirmación.</p></div></div>
 </div></section>
-<section id="opiniones"><div class="wrap"><div class="section-head"><small>CLIENTES</small><h2>Opiniones</h2><p>Compartí tu experiencia después del corte.</p></div><div class="reviews-grid" id="reviewsList"><p class="note">Todavía no hay opiniones publicadas.</p></div>
+<section id="opiniones"><details class="stylo-fold"><summary>VER OPINIONES Y DEJAR UNA RESEÑA</summary><div class="stylo-fold-content"><div class="wrap"><div class="section-head"><small>CLIENTES</small><h2>Opiniones</h2><p>Compartí tu experiencia después del corte.</p></div><div class="reviews-grid" id="reviewsList"><p class="note">Todavía no hay opiniones publicadas.</p></div>
 <form class="booking-card" id="reviewForm" style="margin-top:20px"><h3>Dejá tu opinión</h3><p class="note">Solo pueden opinar clientes cuyo corte ya haya sido marcado como realizado.</p><label for="reviewName">Tu nombre (como figura en el turno)</label><input id="reviewName" maxlength="70" required><label for="reviewPhone">WhatsApp usado para reservar</label><input id="reviewPhone" type="tel" maxlength="30" required><label for="reviewText">Tu opinión</label><textarea id="reviewText" maxlength="500" rows="3" required></textarea><button class="btn primary" type="submit">ENVIAR OPINIÓN</button><p class="booking-status" id="reviewStatus" role="status"></p></form>
-</div></section>
+</div></div></div></details></section>
 
-<section id="preguntas"><div class="wrap">
+<section id="preguntas"><details class="stylo-fold"><summary>PREGUNTAS FRECUENTES</summary><div class="stylo-fold-content"><div class="wrap">
  <div class="section-head"><small>INFORMACIÓN</small><h2>Preguntas frecuentes</h2><p>Lo importante antes de reservar, claro y sin vueltas.</p></div>
  <div class="stylo-faq">
   <details><summary>¿Cómo saco un turno?</summary><p>Elegí el servicio, la modalidad, el día y un horario disponible en el formulario. Completá tus datos y enviá la solicitud. El turno queda pendiente hasta que sea confirmado.</p></details>
@@ -479,7 +540,7 @@ section{padding:48px 0}
   <details><summary>¿Cómo uso un cupón?</summary><p>Ingresá el código en el campo de cupón del formulario y tocá “Aplicar” antes de solicitar el turno. El sistema valida si está vigente.</p></details>
   <details><summary>¿Qué es el Club STYLO?</summary><p>Es el espacio para clientes registrados: permite consultar tu tarjeta, puntos y beneficios disponibles desde tu cuenta.</p></details>
  </div>
-</div></section>
+</div></div></div></details></section>
 
 <section id="contacto"><div class="wrap"><div class="contact">
  <div><div class="eyebrow">¿Listo para tu próximo corte?</div><h2>Hablemos.</h2><p>Atención todos los días. Reservá online o escribime por WhatsApp para coordinar tu corte.</p></div>
@@ -1024,5 +1085,20 @@ section{padding:48px 0}
   update();
 })();
 </script>
+
+<script>
+(() => {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    const fold = target && target.querySelector('details.stylo-fold');
+    if (fold) fold.open = true;
+  });
+})();
+</script>
+
 </body>
 </html>
