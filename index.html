@@ -191,9 +191,64 @@ footer{border-top:1px solid #ffffff14;background:#070709}
 @media(max-width:420px){.brand-mark{width:40px;height:40px}.brand-name{font-size:.9rem}.actions .btn{width:100%}.admin-stats{grid-template-columns:1fr 1fr}.admin-box{padding:17px}.admin-photo-row button,.admin-photo-row a{flex:1;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Pantalla inicial de acceso: selector de perfil */
+body:not(.role-selected)>header,
+body:not(.role-selected)>main,
+body:not(.role-selected)>footer,
+body:not(.role-selected)>.wa-float{display:none}
+.entry-gate[hidden]{display:none}
+.entry-gate{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:auto;padding:28px 18px;background:radial-gradient(circle at 12% 15%,#ed1c2428,transparent 30%),radial-gradient(circle at 90% 85%,#ed1c241b,transparent 32%),#08080a}
+.entry-inner{width:min(980px,100%);margin:auto}
+.entry-brand{text-align:center;margin-bottom:34px}
+.entry-mark{width:76px;height:76px;margin:0 auto 15px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#ed1c24,#8e080e);box-shadow:0 14px 38px #ed1c2440;font-size:2.3rem;font-weight:1000;color:#fff;letter-spacing:-3px}
+.entry-brand h1{font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:-3px;margin:0;line-height:1}
+.entry-brand h1 span{color:var(--red);display:inline}
+.entry-brand p{margin:12px 0 0;color:#b8b8c0;letter-spacing:3px;font-size:.76rem;font-weight:800}
+.entry-question{text-align:center;margin:0 0 23px;font-size:clamp(1.15rem,3vw,1.55rem);font-weight:800}
+.entry-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:780px;margin:auto}
+.entry-choice{position:relative;min-height:270px;padding:30px 26px;border:1px solid #35353c;border-radius:20px;background:linear-gradient(145deg,#1b1b20,#101014);color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}
+.entry-choice:before{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-75px;border-radius:50%;background:#ed1c2418;transition:transform .25s}
+.entry-choice:hover,.entry-choice:focus-visible{transform:translateY(-5px);border-color:var(--red);box-shadow:0 18px 48px #0008,0 0 0 3px #ed1c2418;outline:none}
+.entry-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#ed1c2420;color:#ff4148;font-size:1.9rem;margin-bottom:22px;position:relative}
+.entry-choice strong{font-size:1.45rem;letter-spacing:.4px;position:relative}
+.entry-choice small{color:#b8b8c0;font-size:.94rem;line-height:1.55;margin-top:9px;max-width:310px;position:relative}
+.entry-action{margin-top:auto;padding-top:24px;color:#ff4a50;font-weight:900;letter-spacing:1px;font-size:.83rem;position:relative}
+.entry-foot{text-align:center;color:#777780;font-size:.75rem;margin:24px 0 0;letter-spacing:1.5px}
+.role-switch{position:fixed;left:16px;bottom:18px;z-index:60;border:1px solid #444;background:#17171b;color:#eee;border-radius:30px;padding:10px 14px;font-weight:800;font-size:.78rem;cursor:pointer;box-shadow:0 5px 18px #0008}
+.role-switch:hover{border-color:var(--red);color:#fff}
+@media(max-width:620px){.entry-choices{grid-template-columns:1fr;max-width:420px;gap:12px}.entry-choice{min-height:205px;padding:23px}.entry-icon{margin-bottom:14px}.entry-brand{margin-bottom:25px}.entry-mark{width:64px;height:64px;border-radius:18px}.entry-question{margin-bottom:16px}.entry-foot{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.entry-choice{transition:none}}
+
 </style>
 </head>
 <body>
+<div class="entry-gate" id="entryGate" role="region" aria-label="Elegir tipo de ingreso">
+ <div class="entry-inner">
+  <div class="entry-brand">
+   <div class="entry-mark" aria-hidden="true">SU</div>
+   <h1>STYLO <span>ÚNIKO.</span></h1>
+   <p>BARBERÍA · ESTILO PROPIO</p>
+  </div>
+  <h2 class="entry-question">¿Cómo querés ingresar?</h2>
+  <div class="entry-choices">
+   <button class="entry-choice" id="enterBarber" type="button">
+    <span class="entry-icon" aria-hidden="true">✂</span>
+    <strong>SOY BARBERO</strong>
+    <small>Accedé a la administración, turnos, clientes, servicios y ganancias.</small>
+    <span class="entry-action">INGRESAR COMO BARBERO →</span>
+   </button>
+   <button class="entry-choice" id="enterClient" type="button">
+    <span class="entry-icon" aria-hidden="true">♙</span>
+    <strong>SOY CLIENTE</strong>
+    <small>Conocé los cortes, reservá tu turno y consultá tu Club STYLO.</small>
+    <span class="entry-action">INGRESAR COMO CLIENTE →</span>
+   </button>
+  </div>
+  <p class="entry-foot">STYLO ÚNIKO · TU ESTILO, TU IDENTIDAD</p>
+ </div>
+</div>
+
 <header>
  <div class="wrap nav">
   <a class="brand" href="#inicio" aria-label="Stylo Uniko inicio">
@@ -274,6 +329,8 @@ footer{border-top:1px solid #ffffff14;background:#070709}
 <footer><div class="wrap footer-inner"><span><strong>STYLO UNIKO</strong> · Barbería</span><span>© 2026 · Todos los derechos reservados</span>
 <button class="admin-link" id="openAdmin" type="button">ADMIN</button></div></footer>
 <a class="wa-float" href="https://wa.me/5491125999561" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">WHATSAPP</a>
+
+<button class="role-switch" id="changeRole" type="button" hidden>CAMBIAR PERFIL</button>
 
 <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
  <div class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
@@ -630,6 +687,39 @@ footer{border-top:1px solid #ffffff14;background:#070709}
  $('clientLogout').onclick=async()=>{await db.auth.signOut();$('clientAccount').classList.add('admin-hidden');$('clientAuthForms').classList.remove('admin-hidden');status('Sesión cerrada.');};
  db.auth.onAuthStateChange((_event,session)=>{if(!session){$('clientAccount').classList.add('admin-hidden');$('clientAuthForms').classList.remove('admin-hidden')}else setTimeout(()=>ensureProfile(session.user).catch(e=>status(e.message)),0)});
  current();
+})();
+</script>
+
+
+<script>
+(() => {
+  const gate = document.getElementById('entryGate');
+  const barber = document.getElementById('enterBarber');
+  const client = document.getElementById('enterClient');
+  const change = document.getElementById('changeRole');
+  const adminOverlay = document.getElementById('adminOverlay');
+  const revealSite = () => {
+    document.body.classList.add('role-selected');
+    gate.hidden = true;
+    change.hidden = false;
+    window.scrollTo({top: 0, behavior: 'instant'});
+  };
+  client.addEventListener('click', revealSite);
+  barber.addEventListener('click', () => {
+    revealSite();
+    const adminButton = document.getElementById('openAdmin');
+    if (adminButton) adminButton.click();
+  });
+  change.addEventListener('click', () => {
+    if (adminOverlay) {
+      adminOverlay.classList.remove('open');
+      adminOverlay.setAttribute('aria-hidden', 'true');
+    }
+    document.body.classList.remove('role-selected');
+    gate.hidden = false;
+    change.hidden = true;
+    window.scrollTo({top: 0, behavior: 'instant'});
+  });
 })();
 </script>
 
