@@ -392,11 +392,9 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
   let clubPoints=0, clubDiscount=0;
   async function refreshPricePreview(){
     const service=document.getElementById('bookingService').value;
-    const phone=document.getElementById('bookingPhone').value.trim();
-    const {data}=await supabase.from('barber_services').select('price').eq('service_name',service).maybeSingle();
-    let points=0;if(phone){const r=await supabase.rpc('get_club_points',{p_phone:phone});if(!r.error)points=Number(r.data||0);}
-    const pct=points>=10?75:points>=5?50:0;const base=Number(data?.price||0);
-    document.getElementById('bookingPricePreview').textContent=`Precio: ${money(base)} · ${points} puntos · Descuento: ${pct}% · Pagás: ${money(Math.round(base*(1-pct/100)))}`;
+    const {data,error}=await supabase.from('barber_services').select('price').eq('service_name',service).maybeSingle();
+    const base=Number(data?.price||0);
+    document.getElementById('bookingPricePreview').textContent=error?'No se pudo consultar el precio.':`Precio del servicio: ${money(base)} · Si tenés beneficios del Club STYLO, el descuento se valida de forma privada al reservar.`;
   }
   document.getElementById('bookingService').addEventListener('change',refreshPricePreview);
   document.getElementById('bookingPhone').addEventListener('blur',refreshPricePreview);
@@ -506,18 +504,18 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
  const $=id=>document.getElementById(id);
  const status=m=>{if($('clientAuthStatus'))$('clientAuthStatus').textContent=m||''};
  const digits=v=>(v||'').replace(/\D/g,'');
- function renderAccount(profile,points){
+ function renderAccount(profile,card){
    $('clientAuthForms').classList.add('admin-hidden');$('clientAccount').classList.remove('admin-hidden');
-   const pts=Number(points||0),discount=pts>=10?75:pts>=5?50:0,next=pts<5?5-pts:pts<10?10-pts:0;
+   const pts=Number(card?.points||0),discount=Number(card?.discount_percent||0),next=pts<5?5-pts:pts<10?10-pts:0;
    $('clientCardNumber').textContent=profile.card_number||'SOCIO STYLO';$('clientCardName').textContent=(profile.display_name||'SOCIO STYLO').toUpperCase();$('clientCardPoints').textContent=pts+' PUNTOS';$('clientDiscount').textContent=discount+'%';const qr=$('clientQr');if(qr&&window.QRCode){qr.replaceChildren();new QRCode(qr,{text:location.origin+location.pathname+'?socio='+encodeURIComponent(profile.card_number)+'#club',width:66,height:66,colorDark:'#09090b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}$('clientNextReward').textContent=next===0?'BENEFICIO ACTIVO':next;$('clientAccountInfo').textContent='Tu tarjeta es privada. El número de socio también identifica tu tarjeta física.';
  }
  async function ensureProfile(user,extra={}){
    const meta=user.user_metadata||{};
    const payload={id:user.id,display_name:extra.display_name||meta.full_name||meta.name||user.phone||user.email||'Socio STYLO',phone:extra.phone||user.phone||null};
-   const {error}=await db.from('customer_profiles').insert(payload);if(error && error.code!=='23505')throw error;
+   const {error}=await db.from('customer_profiles').upsert({...payload,updated_at:new Date().toISOString()},{onConflict:'id'});if(error)throw error;
    const {data:profile,error:pe}=await db.from('customer_profiles').select('id,display_name,phone,card_number').eq('id',user.id).single();if(pe)throw pe;
    const {data:card,error:ce}=await db.rpc('get_my_club_card');if(ce)throw ce;
-   renderAccount(profile,card?.points||0);
+   renderAccount(profile,card||{});
  }
  async function current(){const {data}=await db.auth.getSession();if(data.session?.user){try{await ensureProfile(data.session.user)}catch(e){status(e.message)}}}
  $('clientEmailLogin').onclick=async()=>{try{status('Ingresando...');const {data,error}=await db.auth.signInWithPassword({email:$('clientEmail').value.trim(),password:$('clientPassword').value});if(error)throw error;await ensureProfile(data.user);status('Sesión iniciada.')}catch(e){status(e.message||'No se pudo iniciar sesión.')}};
