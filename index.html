@@ -544,7 +544,7 @@ body.admin-route .admin-topbar{padding-right:76px}
   <label for="bookingPlace">Modalidad</label><select id="bookingPlace"><option value="En barbería">En barbería</option><option value="A domicilio">A domicilio</option></select>
   <label for="bookingDate">Día</label><input id="bookingDate" type="date" required>
   <label for="bookingTime">Horario disponible</label><select id="bookingTime" required><option value="">Elegí primero un día</option></select>
-  <button class="btn primary" type="submit">SOLICITAR TURNO</button><p class="booking-status" id="bookingStatus" role="status"></p>
+  <button class="btn primary" type="submit">SOLICITAR TURNO</button><p class="booking-status" id="bookingStatus" role="status"></p><a id="bookingWhatsAppLink" class="btn primary" href="#" target="_blank" rel="noopener" hidden style="margin-top:12px">ABRIR WHATSAPP Y COORDINAR DOMICILIO</a>
   <hr class="admin-divider"><h3>¿No encontraste horario?</h3><p class="note">Anotate en la lista de espera y te avisamos si se libera un lugar.</p><button class="admin-secondary" id="joinWaitlist" type="button">SUMARME A LA LISTA DE ESPERA</button><p id="waitlistStatus" class="booking-status"></p>
  </form><div class="booking-card"><h3>¿Preferís coordinar por WhatsApp?</h3><p>También podés escribirme directamente. Los turnos a domicilio se coordinan según la zona.</p><a class="btn primary" href="https://wa.me/5491125999561" target="_blank" rel="noopener">ESCRIBIR POR WHATSAPP</a><p class="note">Los turnos quedan solicitados y sujetos a confirmación.</p></div></div>
 </div></section>
@@ -909,28 +909,19 @@ body.admin-route .admin-topbar{padding-right:76px}
     const service=document.getElementById('bookingService').value;
     const place=document.getElementById('bookingPlace').value;
     const date=bookingDate.value,time=bookingTime.value;
+    const waLink=document.getElementById('bookingWhatsAppLink');
+    waLink.hidden=true; waLink.removeAttribute('href');
     const payload={p_customer_name:customerName,p_phone:customerPhone,p_service:service,p_place:place,p_date:date,p_time:time,p_referrer_phone:document.getElementById('bookingReferrerPhone').value.trim()||null,p_coupon_code:appliedCouponCode||null};
     out.textContent='Enviando solicitud...';
     try{
       const {error}=await supabase.rpc('book_appointment',payload);
       if(error){out.textContent=error.message.includes('duplicate')?'Ese horario acaba de ocuparse. Elegí otro.':error.message;await refreshSlots();return;}
-      out.replaceChildren();
+      out.textContent=place==='A domicilio'?'¡Turno solicitado! Se abrirá WhatsApp para coordinar la dirección.':'¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';
       if(place==='A domicilio'){
-        const message=`Hola, STYLO ÚNIKO. Te escribo por el turno a domicilio que acabo de reservar.\n\nNombre: ${customerName}\nMi WhatsApp: ${customerPhone}\nServicio: ${service}\nFecha: ${date}\nHorario: ${time}\n\nQuiero coordinar la dirección y los detalles que faltan para terminar de confirmar mi turno. ¡Gracias!`;
+        const message=`Hola STYLO ÚNIKO, acabo de solicitar un turno a domicilio.\nNombre: ${customerName}\nWhatsApp: ${customerPhone}\nServicio: ${service}\nFecha: ${date}\nHorario: ${time}\nQuiero coordinar la dirección y el lugar del servicio.`;
         const url='https://wa.me/5491125999561?text='+encodeURIComponent(message);
-        const notice=document.createElement('p');
-        notice.textContent='¡Turno solicitado! Para coordinar la dirección, tocá el botón de WhatsApp:';
-        const link=document.createElement('a');
-        link.className='btn primary';
-        link.href=url;
-        link.target='_blank';
-        link.rel='noopener noreferrer';
-        link.textContent='ABRIR WHATSAPP Y COORDINAR DOMICILIO';
-        link.style.display='inline-flex';
-        link.style.marginTop='10px';
-        out.append(notice,link);
-      }else{
-        out.textContent='¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';
+        waLink.href=url; waLink.hidden=false; waLink.textContent='ABRIR WHATSAPP Y COORDINAR DOMICILIO';
+        out.textContent='¡Turno solicitado! Tocá el botón de abajo para enviar el mensaje y coordinar la dirección.';
       }
       e.target.reset();document.getElementById('couponStatus').textContent='';bookingDate.min=localDate;bookingTime.innerHTML='<option value="">Elegí primero un día</option>';await loadAdminExtrasIfVisible();
     }catch(err){out.textContent=err.message||'No se pudo registrar el turno.';}
