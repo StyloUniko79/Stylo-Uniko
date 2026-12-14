@@ -466,6 +466,8 @@ body.admin-route .admin-topbar{padding-right:76px}
 /* STYLO ÚNIKO · renovación de turnos */
 .stylo-booking-intro{padding:0 0 17px;margin-bottom:10px;border-bottom:1px solid #34343b}.stylo-booking-kicker,.stylo-agenda-eyebrow{display:inline-block;color:#ff555b;font-size:.68rem;font-weight:900;letter-spacing:.16em}.stylo-booking-intro h3{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.1;margin:8px 0;color:#fff}.stylo-booking-intro p{color:#bdbdc6;margin:0;font-size:.9rem}.stylo-booking-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.stylo-booking-steps span{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #383840;border-radius:99px;background:#101014;color:#ddd;font-size:.72rem;font-weight:700}.stylo-booking-steps b{color:#ff555b}.booking-card{border-radius:18px;box-shadow:0 16px 45px #0005}.booking-card input:focus,.booking-card select:focus{outline:2px solid #ed1c24;outline-offset:2px;border-color:#ed1c24}.booking-card .btn.primary{width:100%;min-height:48px;font-weight:900;letter-spacing:.04em;border-radius:10px}.booking-status{line-height:1.5}.stylo-agenda-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 12px}.stylo-agenda-toolbar h4{margin:4px 0 0;font-size:1.05rem;color:#fff}.stylo-agenda-switch{display:flex;gap:5px;padding:4px;background:#09090c;border:1px solid #36363e;border-radius:11px}.stylo-agenda-switch button{border:0;background:transparent;color:#aaa;padding:9px 12px;border-radius:8px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}.stylo-agenda-switch button.is-active{background:#ed1c24;color:#fff;box-shadow:0 4px 14px #ed1c2440}.stylo-agenda-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stylo-agenda-metric{background:linear-gradient(145deg,#19191f,#101014);border:1px solid #34343d;border-radius:12px;padding:11px}.stylo-agenda-metric b{display:block;font-size:1.35rem;color:#fff}.stylo-agenda-metric span{display:block;color:#aaa;font-size:.7rem;margin-top:3px}.stylo-agenda-calendar{border:1px solid #34343d;background:#101014;border-radius:15px;padding:14px;margin:12px 0}.stylo-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.stylo-calendar-head strong{font-size:1rem;text-transform:capitalize}.stylo-calendar-head button{border:1px solid #444;background:#202026;color:#fff;border-radius:8px;padding:8px 12px;font-size:1rem}.stylo-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.stylo-calendar-weekday{text-align:center;color:#888;font-size:.68rem;font-weight:800;padding:5px 0}.stylo-calendar-day{min-height:66px;border:1px solid #303038;border-radius:9px;background:#17171c;color:#ddd;padding:6px;text-align:left;cursor:pointer;position:relative}.stylo-calendar-day.is-muted{opacity:.35}.stylo-calendar-day.is-today{border-color:#ed1c24}.stylo-calendar-day.is-selected{background:#3a171a;border-color:#ff4b52;box-shadow:inset 0 0 0 1px #ff4b52}.stylo-calendar-day b{font-size:.78rem}.stylo-calendar-day small{display:block;color:#ff777c;font-size:.65rem;margin-top:6px}.stylo-calendar-details{margin-top:14px;border-top:1px solid #333;padding-top:12px}.stylo-calendar-details h5{margin:0 0 9px;font-size:.9rem}.stylo-calendar-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#19191f;border:1px solid #333;border-radius:9px;margin-top:7px;font-size:.8rem}.stylo-calendar-item strong{color:#fff}.stylo-calendar-item span{color:#bbb}.stylo-calendar-empty{color:#999;font-size:.82rem;padding:10px 0}.stylo-agenda-calendar[hidden]{display:none!important}
 @media(max-width:650px){.stylo-agenda-toolbar{align-items:flex-start;flex-direction:column}.stylo-agenda-switch{width:100%}.stylo-agenda-switch button{flex:1}.stylo-agenda-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stylo-calendar-day{min-height:52px;padding:4px}.stylo-calendar-day small{font-size:.58rem}.stylo-booking-steps{gap:5px}.stylo-booking-steps span{font-size:.65rem;padding:6px 8px}}
+/* Los botones .btn usan display:flex; respetar hidden para que WhatsApp no aparezca antes de reservar. */
+[hidden]{display:none!important}
 </style>
 
 </head>
@@ -544,7 +546,7 @@ body.admin-route .admin-topbar{padding-right:76px}
   <label for="bookingPlace">Modalidad</label><select id="bookingPlace"><option value="En barbería">En barbería</option><option value="A domicilio">A domicilio</option></select>
   <label for="bookingDate">Día</label><input id="bookingDate" type="date" required>
   <label for="bookingTime">Horario disponible</label><select id="bookingTime" required><option value="">Elegí primero un día</option></select>
-  <button class="btn primary" type="submit">SOLICITAR TURNO</button><p class="booking-status" id="bookingStatus" role="status"></p><a id="bookingWhatsAppLink" class="btn primary" href="#" target="_blank" rel="noopener" hidden style="margin-top:12px">ABRIR WHATSAPP Y COORDINAR DOMICILIO</a>
+  <button class="btn primary" type="submit">SOLICITAR TURNO</button><p class="booking-status" id="bookingStatus" role="status"></p><a id="bookingWhatsAppLink" class="btn primary" href="" target="_blank" rel="noopener" hidden aria-hidden="true" style="margin-top:12px">ABRIR WHATSAPP Y COORDINAR DOMICILIO</a>
   <hr class="admin-divider"><h3>¿No encontraste horario?</h3><p class="note">Anotate en la lista de espera y te avisamos si se libera un lugar.</p><button class="admin-secondary" id="joinWaitlist" type="button">SUMARME A LA LISTA DE ESPERA</button><p id="waitlistStatus" class="booking-status"></p>
  </form><div class="booking-card"><h3>¿Preferís coordinar por WhatsApp?</h3><p>También podés escribirme directamente. Los turnos a domicilio se coordinan según la zona.</p><a class="btn primary" href="https://wa.me/5491125999561" target="_blank" rel="noopener">ESCRIBIR POR WHATSAPP</a><p class="note">Los turnos quedan solicitados y sujetos a confirmación.</p></div></div>
 </div></section>
@@ -630,7 +632,7 @@ body.admin-route .admin-topbar{padding-right:76px}
      </section>
      <section class="admin-panel-section" data-admin-panel="clients">
       <div class="admin-section-intro"><span>COMUNIDAD</span><h3>Clientes y Club STYLO</h3><p>Socios, tarjetas privadas y recomendaciones.</p></div>
-      <div class="admin-subpanel"><h3>Directorio de clientes</h3><p class="note">Editá nombre y WhatsApp de un cliente. Los cambios se aplican a sus reservas guardadas, sin borrar el historial. También podés cancelar de una vez sus reservas pendientes.</p><input id="adminClientsSearch" type="search" placeholder="Buscar por nombre o WhatsApp" aria-label="Buscar clientes"><div id="adminClientDirectory" class="admin-photo-list" style="margin-top:12px"></div></div>
+      <div class="admin-subpanel"><h3>Directorio de clientes</h3><p class="note">Editá nombre y WhatsApp de un cliente. Los cambios se aplican a sus reservas guardadas, sin borrar el historial. También podés cancelar de una vez sus reservas pendientes.</p><input id="adminClientsSearch" type="search" placeholder="Buscar por nombre o WhatsApp" aria-label="Buscar clientes"><button id="adminShowHiddenClients" type="button" class="admin-secondary" style="margin:10px 0">VER CLIENTES OCULTOS</button><div id="adminClientDirectory" class="admin-photo-list" style="margin-top:12px"></div></div>
       <div class="admin-subpanel"><h3>Socios Club STYLO</h3><div id="adminClubMembers"></div></div>
       <div class="admin-subpanel"><h3>Tarjetas privadas de clientes</h3><div id="adminCustomerCards" class="admin-photo-list"></div></div>
       <div class="admin-subpanel"><h3>Referidos completados</h3><div id="adminReferrals" class="admin-photo-list"></div></div>
@@ -650,6 +652,7 @@ body.admin-route .admin-topbar{padding-right:76px}
      <section class="admin-panel-section" data-admin-panel="reviews">
       <div class="admin-section-intro"><span>REPUTACIÓN</span><h3>Opiniones de clientes</h3><p>Revisá y publicá las opiniones pendientes.</p></div>
       <div class="admin-subpanel"><h3>Opiniones pendientes</h3><div id="adminReviews"></div></div>
+      <div class="admin-subpanel"><h3>Opiniones publicadas</h3><p class="note">Desde acá podés retirar una opinión que ya fue aprobada y aparece en la web.</p><div id="adminApprovedReviews"></div></div>
      </section>
     </div>
    </div>
@@ -735,19 +738,25 @@ body.admin-route .admin-topbar{padding-right:76px}
     }catch(e){const host=document.getElementById('adminCustomerCards');if(host)host.textContent='Las tarjetas aparecerán cuando ejecutes la actualización SQL.';}
   }
 
+  let showHiddenStyloClients=false;
+  document.getElementById('adminShowHiddenClients')?.addEventListener('click',()=>{showHiddenStyloClients=!showHiddenStyloClients;const b=document.getElementById('adminShowHiddenClients');b.textContent=showHiddenStyloClients?'VOLVER A CLIENTES ACTIVOS':'VER CLIENTES OCULTOS';loadAdminClientDirectory();});
   async function loadAdminClientDirectory(){
     const host=document.getElementById('adminClientDirectory');
     if(!host||!supabase)return;
     try{
       await requireAdmin();
-      const [{data,error},{data:blockedRows,error:blockedError}]=await Promise.all([
+      const [{data,error},{data:blockedRows,error:blockedError},{data:hiddenRows,error:hiddenError}]=await Promise.all([
         supabase.from('appointments').select('customer_name,phone,appointment_date,status').order('appointment_date',{ascending:false}).limit(3000),
-        supabase.from('blocked_phones').select('phone_normalized')
+        supabase.from('blocked_phones').select('phone_normalized'),
+        supabase.from('hidden_client_phones').select('phone_normalized')
       ]);
       if(error)throw error;
       const blockFeatureAvailable=!blockedError;
       if(blockedError && blockedError.code!=='42P01' && blockedError.code!=='PGRST205')throw blockedError;
       const blockedSet=new Set((blockedRows||[]).map(x=>x.phone_normalized));
+      const hiddenFeatureAvailable=!hiddenError;
+      if(hiddenError && hiddenError.code!=='42P01' && hiddenError.code!=='PGRST205')throw hiddenError;
+      const hiddenSet=new Set((hiddenRows||[]).map(x=>x.phone_normalized));
       const grouped=new Map();
       (data||[]).forEach(a=>{
         const phone=String(a.phone||'').trim();
@@ -760,12 +769,13 @@ body.admin-route .admin-topbar{padding-right:76px}
       const clients=[...grouped.entries()].map(([key,c])=>({...c,key,phones:[...c.phones]})).sort((a,b)=>a.name.localeCompare(b.name,'es'));
       host.replaceChildren();
       const filter=(document.getElementById('adminClientsSearch')?.value||'').trim().toLocaleLowerCase('es-AR');
-      const visible=clients.filter(c=>(c.name+' '+c.phones.join(' ')).toLocaleLowerCase('es-AR').includes(filter));
+      const visible=clients.filter(c=>{const normalized=(c.phones[0]||'').replace(/\D/g,'').slice(-10);return hiddenSet.has(normalized)===showHiddenStyloClients && (c.name+' '+c.phones.join(' ')).toLocaleLowerCase('es-AR').includes(filter);});
       visible.forEach(c=>{
         const row=document.createElement('div');row.className='admin-photo-row';row.style.flexWrap='wrap';
         const normalizedPhone=(c.phones[0]||'').replace(/\D/g,'').slice(-10);
         const isBlocked=blockedSet.has(normalizedPhone);
-        const info=document.createElement('span');info.style.flex='1 1 220px';info.textContent=`${c.name} · ${c.phones.join(' / ')} · ${c.count} turno(s) · último: ${c.last||'s/d'}${isBlocked?' · BLOQUEADO':''}`;
+        const isHidden=hiddenSet.has(normalizedPhone);
+        const info=document.createElement('span');info.style.flex='1 1 220px';info.textContent=`${c.name} · ${c.phones.join(' / ')} · ${c.count} turno(s) · último: ${c.last||'s/d'}${isBlocked?' · BLOQUEADO':''}${isHidden?' · OCULTO':''}`;
         const edit=document.createElement('button');edit.type='button';edit.className='admin-secondary';edit.textContent='Editar cliente';
         edit.addEventListener('click',()=>{
           const editor=document.createElement('div');editor.style.cssText='display:grid;grid-template-columns:1fr 1fr auto;gap:8px;width:100%;margin-top:8px';
@@ -782,6 +792,7 @@ body.admin-route .admin-topbar{padding-right:76px}
           editor.append(name,phone,save);row.append(editor);name.focus();
         });
         row.append(info,edit);
+        if(hiddenFeatureAvailable && normalizedPhone.length>=6){const hide=document.createElement('button');hide.type='button';hide.className='admin-secondary';hide.textContent=isHidden?'Restaurar cliente':'Ocultar de la lista';hide.addEventListener('click',async()=>{const action=isHidden?'restaurar':'ocultar';if(!confirm(`¿Querés ${action} a ${c.name}? Sus turnos e historial se conservan.`))return;try{await requireAdmin();if(isHidden){const {error:e}=await supabase.from('hidden_client_phones').delete().eq('phone_normalized',normalizedPhone);if(e)throw e;say('Cliente restaurado en el directorio.');}else{const {error:e}=await supabase.from('hidden_client_phones').insert({phone_normalized:normalizedPhone,phone_display:c.phones[0],reason:'Ocultado desde el directorio STYLO'});if(e)throw e;say('Cliente ocultado. Sus reservas e historial siguen guardados.');}await loadAdminClientDirectory();}catch(err){say(err.message||'No se pudo cambiar la visibilidad del cliente.');}});row.append(hide);}
         if(blockFeatureAvailable && normalizedPhone.length>=6){
           const block=document.createElement('button');block.type='button';block.className='admin-secondary';block.textContent=isBlocked?'Desbloquear':'Bloquear troll';
           block.addEventListener('click',async()=>{
@@ -796,6 +807,7 @@ body.admin-route .admin-topbar{padding-right:76px}
         host.append(row);
       });
       if(!visible.length)host.textContent=clients.length?'No hay clientes que coincidan con la búsqueda.':'Todavía no hay clientes con reservas.';
+      if(!hiddenFeatureAvailable){const note=document.createElement('p');note.className='note';note.textContent='Para activar ocultar/restaurar clientes, ejecutá la migración STYLO_CLIENTES_SEGURIDAD.sql actualizada en Supabase.';host.append(note);}
       if(!blockFeatureAvailable){const note=document.createElement('p');note.className='note';note.textContent='Para activar el bloqueo de números, ejecutá una vez el archivo STYLO_CLIENTES_SEGURIDAD.sql en Supabase.';host.append(note);}
     }catch(err){host.textContent='No se pudo cargar el directorio: '+(err.message||'error');}
   }
@@ -901,6 +913,7 @@ body.admin-route .admin-topbar{padding-right:76px}
     available.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;bookingTime.append(o);});
   }
   bookingDate.addEventListener('change',refreshSlots);
+  document.getElementById('bookingWhatsAppLink').addEventListener('click',e=>{const link=e.currentTarget;if(link.hidden||!link.href||link.getAttribute('href')===''||link.getAttribute('href')==='#'){e.preventDefault();document.getElementById('bookingStatus').textContent='Primero completá y enviá una reserva a domicilio. Después aparecerá el enlace para coordinar.';}});
   document.getElementById('bookingForm').addEventListener('submit',async e=>{
     e.preventDefault(); const out=document.getElementById('bookingStatus');
     if(!supabase){out.textContent='El sistema de reservas todavía no está configurado.';return;}
@@ -910,17 +923,17 @@ body.admin-route .admin-topbar{padding-right:76px}
     const place=document.getElementById('bookingPlace').value;
     const date=bookingDate.value,time=bookingTime.value;
     const waLink=document.getElementById('bookingWhatsAppLink');
-    waLink.hidden=true; waLink.removeAttribute('href');
+    waLink.hidden=true; waLink.setAttribute('aria-hidden','true'); waLink.removeAttribute('href');
     const payload={p_customer_name:customerName,p_phone:customerPhone,p_service:service,p_place:place,p_date:date,p_time:time,p_referrer_phone:document.getElementById('bookingReferrerPhone').value.trim()||null,p_coupon_code:appliedCouponCode||null};
     out.textContent='Enviando solicitud...';
     try{
       const {error}=await supabase.rpc('book_appointment',payload);
       if(error){out.textContent=error.message.includes('duplicate')?'Ese horario acaba de ocuparse. Elegí otro.':error.message;await refreshSlots();return;}
-      out.textContent=place==='A domicilio'?'¡Turno solicitado! Se abrirá WhatsApp para coordinar la dirección.':'¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';
+      out.textContent=place==='A domicilio'?'¡Turno solicitado! Tocá el botón de abajo para coordinar la dirección por WhatsApp.':'¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';
       if(place==='A domicilio'){
         const message=`Hola STYLO ÚNIKO, acabo de solicitar un turno a domicilio.\nNombre: ${customerName}\nWhatsApp: ${customerPhone}\nServicio: ${service}\nFecha: ${date}\nHorario: ${time}\nQuiero coordinar la dirección y el lugar del servicio.`;
         const url='https://wa.me/5491125999561?text='+encodeURIComponent(message);
-        waLink.href=url; waLink.hidden=false; waLink.textContent='ABRIR WHATSAPP Y COORDINAR DOMICILIO';
+        waLink.href=url; waLink.hidden=false; waLink.setAttribute('aria-hidden','false'); waLink.textContent='ABRIR WHATSAPP Y COORDINAR DOMICILIO';
         out.textContent='¡Turno solicitado! Tocá el botón de abajo para enviar el mensaje y coordinar la dirección.';
       }
       e.target.reset();document.getElementById('couponStatus').textContent='';bookingDate.min=localDate;bookingTime.innerHTML='<option value="">Elegí primero un día</option>';await loadAdminExtrasIfVisible();
@@ -990,6 +1003,7 @@ body.admin-route .admin-topbar{padding-right:76px}
         supabase.from('barber_services').select('service_name,price').order('id'),
         supabase.from('appointments').select('*').order('appointment_date',{ascending:false}).order('appointment_time',{ascending:false}).limit(200),
         supabase.from('customer_reviews').select('*').eq('approved',false).order('created_at',{ascending:false}),
+        supabase.from('customer_reviews').select('*').eq('approved',true).order('created_at',{ascending:false}),
         supabase.from('appointments').select('*',{count:'exact',head:true}),
         supabase.from('appointments').select('*',{count:'exact',head:true}).eq('status','pending'),
         supabase.from('appointments').select('price_charged,appointment_date').eq('status','completed'),
@@ -997,14 +1011,16 @@ body.admin-route .admin-topbar{padding-right:76px}
         supabase.from('referral_events').select('id,referrer_phone,referred_phone,created_at').order('created_at',{ascending:false})
       ]);
       const failed=results.find(result=>result.error);if(failed)throw failed.error;
-      const [{data:prices},{data:bookings},{data:reviews},{count:total},{count:pending},{data:completedRows},{data:expenses},{data:referrals}]=results;
+      const [{data:prices},{data:bookings},{data:reviews},{data:approvedReviews},{count:total},{count:pending},{data:completedRows},{data:expenses},{data:referrals}]=results;
       const priceBox=document.getElementById('adminPrices');priceBox.replaceChildren();(prices||[]).forEach(x=>{const label=document.createElement('label');label.textContent=x.service_name+' ($)';const input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.dataset.service=x.service_name;input.value=x.price;input.style.cssText='width:100%;padding:10px;background:#0b0b0d;color:white;border:1px solid #444;border-radius:6px;margin:5px 0 12px';const del=document.createElement('button');del.type='button';del.className='admin-secondary';del.textContent='Eliminar servicio';del.style.margin='0 0 14px';del.addEventListener('click',async()=>{if(!confirm('¿Eliminar el servicio '+x.service_name+' de la lista? Las reservas anteriores conservarán su descripción.'))return;const {error}=await supabase.from('barber_services').delete().eq('service_name',x.service_name);if(error)say(error.message);else{say('Servicio eliminado.');loadAdminExtras();loadPublicContent();}});priceBox.append(label,input,del);});
       const gross=(completedRows||[]).reduce((sum,x)=>sum+Number(x.price_charged||0),0);const expenseTotal=(expenses||[]).reduce((sum,x)=>sum+Number(x.amount||0),0);const monthParts=new Intl.DateTimeFormat('en',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit'}).formatToParts(new Date());const monthKey=monthParts.find(p=>p.type==='year').value+'-'+monthParts.find(p=>p.type==='month').value;const monthGross=(completedRows||[]).filter(x=>String(x.appointment_date).slice(0,7)===monthKey).reduce((sum,x)=>sum+Number(x.price_charged||0),0);const monthExpenses=(expenses||[]).filter(x=>String(x.expense_date).slice(0,7)===monthKey).reduce((sum,x)=>sum+Number(x.amount||0),0);const net=gross-expenseTotal;const monthNet=monthGross-monthExpenses;
       document.getElementById('adminStats').innerHTML='<div class="stat"><b>'+ (total||0) +'</b>Reservas totales</div><div class="stat"><b>'+ (pending||0) +'</b>Pendientes</div><div class="stat"><b>'+ (completedRows||[]).length +'</b>Cortes realizados</div><div class="stat"><b>'+money(gross)+'</b>Ingresos acumulados</div><div class="stat"><b>'+money(monthGross)+'</b>Ingresos del mes</div><div class="stat"><b>'+money(expenseTotal)+'</b>Gastos registrados</div><div class="stat"><b>'+money(net)+'</b>Ganancia neta acumulada</div><div class="stat"><b>'+money(monthNet)+'</b>Ganancia neta del mes</div><div class="stat"><b>'+ (referrals||[]).length +'</b>Referidos completados</div><div class="stat"><b>'+ (reviews||[]).length +'</b>Opiniones por aprobar</div>';
       const expenseBox=document.getElementById('adminExpenses');expenseBox.replaceChildren();(expenses||[]).forEach(ex=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent=ex.expense_date+' · '+ex.description+' · '+money(ex.amount);const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{if(!confirm('¿Eliminar este gasto?'))return;const {error}=await supabase.from('business_expenses').delete().eq('id',ex.id);if(error)say(error.message);else loadAdminExtras();};row.append(txt,del);expenseBox.append(row);});if(!expenses?.length)expenseBox.textContent='Todavía no cargaste gastos.';
       const referralBox=document.getElementById('adminReferrals');referralBox.replaceChildren();(referrals||[]).forEach(ref=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent='Recomendó: '+ref.referrer_phone+' · Nuevo cliente: '+ref.referred_phone;row.append(txt);referralBox.append(row);});if(!referrals?.length)referralBox.textContent='Todavía no hay referidos completados.';
       const b=document.getElementById('adminBookings');b.replaceChildren();const table=document.createElement('table');table.className='admin-table';table.innerHTML='<thead><tr><th>Cliente</th><th>Fecha / hora</th><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead>';const tbody=document.createElement('tbody');(bookings||[]).forEach(x=>{const tr=document.createElement('tr');tr.className='admin-booking-row';tr.dataset.status=x.status;tr.dataset.date=String(x.appointment_date||'');tr.dataset.search=[x.customer_name,x.phone,x.service_name,x.place].join(' ').toLocaleLowerCase('es-AR');const statusLabels={pending:'Pendiente',confirmed:'Confirmado',completed:'Realizado',cancelled:'Cancelado'};const vals=[x.customer_name+' · '+x.phone,x.appointment_date+' · '+String(x.appointment_time).slice(0,5),x.service_name+' · '+x.place,statusLabels[x.status]||x.status];vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===3)td.dataset.status=x.status;tr.append(td);});const td=document.createElement('td');if(x.status==='pending'||x.status==='confirmed'){const btn=document.createElement('button');btn.textContent=x.status==='pending'?'Confirmar':'Marcar realizado';btn.addEventListener('click',async()=>{btn.disabled=true;const next=x.status==='pending'?'confirmed':'completed';const {error}=await supabase.from('appointments').update({status:next}).eq('id',x.id);if(error){say(error.message);btn.disabled=false;}else{say(next==='completed'?'Turno completado. Se acreditó el punto.':'Turno confirmado.');await loadAdminExtras();}});td.append(btn);const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.addEventListener('click',async()=>{if(!confirm('¿Cancelar este turno?'))return;cancel.disabled=true;const {error}=await supabase.from('appointments').update({status:'cancelled'}).eq('id',x.id);if(error){say(error.message);cancel.disabled=false;}else await loadAdminExtras();});td.append(cancel);}else{const state=document.createElement('span');state.className='admin-booking-locked';state.textContent=x.status==='completed'?'✓ Finalizado':'— Sin acciones';td.append(state);}tr.append(td);tbody.append(tr);});table.append(tbody);b.append(table);applyAdminBookingFilters();
-      const rb=document.getElementById('adminReviews');rb.replaceChildren();(reviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const ok=document.createElement('button');ok.textContent='Publicar';ok.onclick=async()=>{const {error}=await supabase.from('customer_reviews').update({approved:true}).eq('id',r.id);if(error)say(error.message);else{loadAdminExtras();loadPublicContent();}};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id);if(error)say(error.message);else loadAdminExtras();};row.append(t,ok,del);rb.append(row);});if(!reviews?.length)rb.textContent='No hay opiniones pendientes.'; await loadWaitlistAdmin();
+      const rb=document.getElementById('adminReviews');rb.replaceChildren();(reviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const ok=document.createElement('button');ok.textContent='Publicar';ok.onclick=async()=>{const {error}=await supabase.from('customer_reviews').update({approved:true}).eq('id',r.id);if(error)say(error.message);else{loadAdminExtras();loadPublicContent();}};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id);if(error)say(error.message);else loadAdminExtras();};row.append(t,ok,del);rb.append(row);});if(!reviews?.length)rb.textContent='No hay opiniones pendientes.';
+      const approvedBox=document.getElementById('adminApprovedReviews');approvedBox.replaceChildren();(approvedReviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const del=document.createElement('button');del.type='button';del.textContent='Retirar opinión';del.addEventListener('click',async()=>{if(!confirm('¿Eliminar definitivamente esta opinión publicada? No se borrarán turnos ni datos del cliente.'))return;del.disabled=true;const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id).eq('approved',true);if(error){say(error.message);del.disabled=false;}else{say('Opinión retirada de la web.');await loadAdminExtras();await loadPublicContent();}});row.append(t,del);approvedBox.append(row);});if(!approvedReviews?.length)approvedBox.textContent='No hay opiniones publicadas.';
+      await loadWaitlistAdmin();
     }catch(err){say(err.message||'No se pudo cargar el panel.');}
   }
   function applyAdminBookingFilters(){
