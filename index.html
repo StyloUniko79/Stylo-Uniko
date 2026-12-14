@@ -197,6 +197,20 @@ body:not(.role-selected)>.wa-float{display:none}
 @media(max-width:850px){.admin-workspace{grid-template-columns:1fr}.admin-sidebar{position:sticky;top:0;z-index:10;flex-direction:row;overflow-x:auto;gap:6px;padding:10px 12px;border-right:0;border-bottom:1px solid #303038}.admin-nav-label,.admin-sidebar-note{display:none}.admin-tab-button{width:auto;min-width:max-content;padding:10px 12px}.admin-main-content{padding:22px 16px 36px}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-topbar{padding:24px 18px 18px;align-items:flex-start}.admin-top-actions{justify-content:flex-end}.admin-live{display:none}}
 @media(max-width:560px){.admin-overlay{padding:0}.admin-box{height:100dvh;width:100%;border-radius:0;border:0}.admin-close{position:fixed;top:8px;right:8px;margin:0;background:#28282f}.admin-topbar{display:block;padding:24px 58px 17px 17px}.admin-heading{padding:0}.admin-heading h2{font-size:1.55rem}.admin-top-actions{justify-content:flex-start;margin-top:14px}.admin-top-actions button{font-size:.67rem;padding:9px}.admin-main-content{padding:20px 13px 32px}.admin-section-intro h3{font-size:1.35rem}.admin-stats{gap:8px}.admin-stats .stat{min-height:88px;padding:12px}.admin-stats .stat b{font-size:1.1rem}.admin-quick-grid{grid-template-columns:1fr}.admin-subpanel{padding:15px}.admin-photo-row{flex-wrap:wrap}.admin-photo-row span{flex-basis:100%}.admin-service-add{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.admin-panel-section.active{animation:none}.admin-tab-button{transition:none}}
+/* Opiniones del panel: dos bloques fijos, tarjetas individuales y acciones claras */
+.admin-reviews-panel{margin-bottom:18px}
+.admin-reviews-panel>h3{font-size:.88rem;letter-spacing:.12em;color:#fff;border-bottom-color:#ed1c2455}
+.admin-review-list{display:grid;gap:10px}
+.admin-review-card{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:15px 16px;background:linear-gradient(135deg,#111115,#19191f);border:1px solid #383840;border-left:3px solid #ed1c24;border-radius:12px}
+.admin-review-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.admin-review-name{display:block;margin-bottom:5px;color:#fff;font-size:.9rem;font-weight:900}
+.admin-review-text{margin:0!important;color:#c7c7ce!important;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-review-delete{flex:0 0 auto;padding:9px 13px;border:1px solid #ed454b;border-radius:9px;background:linear-gradient(135deg,#b90e16,#ed1c24);color:#fff;font-size:.72rem;font-weight:900;letter-spacing:.04em;cursor:pointer}
+.admin-review-delete:hover{filter:brightness(1.12)}
+.admin-review-delete:disabled{opacity:.55;cursor:wait}
+.admin-review-empty{margin:0!important;padding:14px 15px;border:1px dashed #41414a;border-radius:10px;color:#9999a4!important;background:#101014;font-size:.86rem}
+@media(max-width:560px){.admin-review-card{align-items:stretch;flex-direction:column;gap:12px;padding:13px}.admin-review-delete{width:100%;min-height:42px}.admin-review-text{font-size:.84rem}}
+
 
 
 .client-history{margin-top:18px;padding:16px;border:1px solid #33333d;border-radius:16px;background:linear-gradient(145deg,#17171c,#101014)}
@@ -650,9 +664,9 @@ body.admin-route .admin-topbar{padding-right:76px}
       <div class="admin-subpanel"><h3>Transformaciones antes y después</h3><label for="beforeFile">Foto ANTES</label><input id="beforeFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="beforePreview" class="admin-upload-preview admin-hidden" alt="Vista previa antes"><label for="afterFile">Foto DESPUÉS</label><input id="afterFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="afterPreview" class="admin-upload-preview admin-hidden" alt="Vista previa después"><label for="transformationTitle">Nombre del cambio</label><input id="transformationTitle" maxlength="70" placeholder="Ej. Degradado + diseño"><button class="admin-secondary" id="addTransformation" type="button">PUBLICAR TRANSFORMACIÓN</button><div id="adminTransformations" class="admin-photo-list"></div></div>
      </section>
      <section class="admin-panel-section" data-admin-panel="reviews">
-      <div class="admin-section-intro"><span>REPUTACIÓN</span><h3>Opiniones de clientes</h3><p>Revisá y publicá las opiniones pendientes.</p></div>
-      <div class="admin-subpanel"><h3>Opiniones pendientes</h3><div id="adminReviews"></div></div>
-      <div class="admin-subpanel"><h3>Opiniones publicadas</h3><p class="note">Desde acá podés retirar una opinión que ya fue aprobada y aparece en la web.</p><div id="adminApprovedReviews"></div></div>
+      <div class="admin-section-intro"><span>REPUTACIÓN</span><h3>Opiniones de clientes</h3><p>Consultá y eliminá opiniones pendientes o publicadas.</p></div>
+      <div class="admin-subpanel admin-reviews-panel"><h3>OPINIONES PENDIENTES</h3><div id="adminReviews" class="admin-review-list" aria-live="polite"><p class="note">Cargando opiniones pendientes...</p></div></div>
+      <div class="admin-subpanel admin-reviews-panel"><h3>OPINIONES PUBLICADAS</h3><div id="adminApprovedReviews" class="admin-review-list" aria-live="polite"><p class="note">Cargando opiniones publicadas...</p></div></div>
      </section>
     </div>
    </div>
@@ -997,35 +1011,79 @@ body.admin-route .admin-topbar{padding-right:76px}
     const {data:reviews}=await supabase.from('customer_reviews').select('id,customer_name,review_text').eq('approved',true).order('created_at',{ascending:false}).limit(12);
     const list=document.getElementById('reviewsList');list.replaceChildren();(reviews||[]).forEach(r=>{const card=document.createElement('article');card.className='review-card';const name=document.createElement('strong');name.textContent=r.customer_name;const p=document.createElement('p');p.textContent=r.review_text;card.append(name,p);list.append(card);});if(!reviews?.length)list.textContent='Todavía no hay opiniones publicadas.';
   }
+  async function renderAdminReviewBlock(containerId, reviews, approved){
+    const box=document.getElementById(containerId);
+    if(!box)return;
+    box.replaceChildren();
+    if(!reviews||!reviews.length){
+      const empty=document.createElement('p');
+      empty.className='admin-review-empty';
+      empty.textContent=approved?'Todavía no hay opiniones publicadas.':'No hay opiniones pendientes.';
+      box.append(empty);
+      return;
+    }
+    reviews.forEach(review=>{
+      const card=document.createElement('article');
+      card.className='admin-review-card';
+      const copy=document.createElement('div');
+      copy.className='admin-review-copy';
+      const name=document.createElement('strong');
+      name.className='admin-review-name';
+      name.textContent=review.customer_name||'Cliente';
+      const message=document.createElement('p');
+      message.className='admin-review-text';
+      message.textContent=review.review_text||'';
+      copy.append(name,message);
+      const remove=document.createElement('button');
+      remove.type='button';
+      remove.className='admin-review-delete';
+      remove.textContent='ELIMINAR';
+      remove.addEventListener('click',async()=>{
+        const kind=approved?'publicada':'pendiente';
+        if(!confirm('¿Eliminar definitivamente esta opinión '+kind+'? Esta acción no se puede deshacer.'))return;
+        remove.disabled=true;
+        remove.textContent='ELIMINANDO...';
+        try{
+          await requireAdmin();
+          const {data:deleted,error}=await supabase.from('customer_reviews')
+            .delete().eq('id',review.id).eq('approved',approved).select('id');
+          if(error)throw error;
+          if(!deleted||deleted.length===0)throw new Error('Supabase no confirmó la eliminación. Verificá los permisos RLS de DELETE para customer_reviews.');
+          say('Opinión eliminada correctamente.');
+          await loadAdminExtras();
+          await loadPublicContent();
+        }catch(err){
+          say(err.message||'No se pudo eliminar la opinión.');
+          remove.disabled=false;
+          remove.textContent='ELIMINAR';
+        }
+      });
+      card.append(copy,remove);
+      box.append(card);
+    });
+  }
+
   async function renderApprovedReviews(){
     const box=document.getElementById('adminApprovedReviews');
+    if(!box)return;
     box.replaceChildren();
-    const loading=document.createElement('p');loading.className='note';loading.textContent='Cargando opiniones publicadas...';box.append(loading);
+    const loading=document.createElement('p');
+    loading.className='admin-review-empty';
+    loading.textContent='Cargando opiniones publicadas...';
+    box.append(loading);
     try{
-      const {data,error}=await supabase.from('customer_reviews').select('id,customer_name,review_text,created_at').eq('approved',true).order('created_at',{ascending:false});
+      const {data,error}=await supabase.from('customer_reviews')
+        .select('id,customer_name,review_text,created_at')
+        .eq('approved',true).order('created_at',{ascending:false});
       if(error)throw error;
+      await renderAdminReviewBlock('adminApprovedReviews',data||[],true);
+    }catch(err){
       box.replaceChildren();
-      (data||[]).forEach(r=>{
-        const row=document.createElement('div');row.className='admin-photo-row';
-        const info=document.createElement('span');info.textContent=(r.customer_name||'Cliente')+': '+(r.review_text||'');
-        const del=document.createElement('button');del.type='button';del.className='admin-secondary';del.textContent='ELIMINAR OPINIÓN';
-        del.addEventListener('click',async()=>{
-          if(!confirm('¿Eliminar definitivamente esta opinión publicada? No se borrarán turnos ni datos del cliente.'))return;
-          del.disabled=true;del.textContent='ELIMINANDO...';
-          try{
-            await requireAdmin();
-            const {data:deleted,error:deleteError}=await supabase.from('customer_reviews').delete().eq('id',r.id).eq('approved',true).select('id');
-            if(deleteError)throw deleteError;
-            if(!deleted||!deleted.length)throw new Error('Supabase no permitió borrar esta opinión. Revisá las políticas RLS de DELETE para customer_reviews.');
-            say('Opinión eliminada correctamente.');
-            await renderApprovedReviews();
-            await loadPublicContent();
-          }catch(err){say(err.message||'No se pudo eliminar la opinión.');del.disabled=false;del.textContent='ELIMINAR OPINIÓN';}
-        });
-        row.append(info,del);box.append(row);
-      });
-      if(!data?.length)box.textContent='No hay opiniones publicadas.';
-    }catch(err){box.replaceChildren();const msg=document.createElement('p');msg.className='note';msg.textContent='No se pudieron cargar las opiniones aprobadas: '+(err.message||'error');box.append(msg);}
+      const msg=document.createElement('p');
+      msg.className='admin-review-empty';
+      msg.textContent='No se pudieron cargar las opiniones publicadas: '+(err.message||'error');
+      box.append(msg);
+    }
   }
 
   async function loadAdminExtras(){
@@ -1048,7 +1106,7 @@ body.admin-route .admin-topbar{padding-right:76px}
       const expenseBox=document.getElementById('adminExpenses');expenseBox.replaceChildren();(expenses||[]).forEach(ex=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent=ex.expense_date+' · '+ex.description+' · '+money(ex.amount);const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{if(!confirm('¿Eliminar este gasto?'))return;const {error}=await supabase.from('business_expenses').delete().eq('id',ex.id);if(error)say(error.message);else loadAdminExtras();};row.append(txt,del);expenseBox.append(row);});if(!expenses?.length)expenseBox.textContent='Todavía no cargaste gastos.';
       const referralBox=document.getElementById('adminReferrals');referralBox.replaceChildren();(referrals||[]).forEach(ref=>{const row=document.createElement('div');row.className='admin-photo-row';const txt=document.createElement('span');txt.textContent='Recomendó: '+ref.referrer_phone+' · Nuevo cliente: '+ref.referred_phone;row.append(txt);referralBox.append(row);});if(!referrals?.length)referralBox.textContent='Todavía no hay referidos completados.';
       const b=document.getElementById('adminBookings');b.replaceChildren();const table=document.createElement('table');table.className='admin-table';table.innerHTML='<thead><tr><th>Cliente</th><th>Fecha / hora</th><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead>';const tbody=document.createElement('tbody');(bookings||[]).forEach(x=>{const tr=document.createElement('tr');tr.className='admin-booking-row';tr.dataset.status=x.status;tr.dataset.date=String(x.appointment_date||'');tr.dataset.search=[x.customer_name,x.phone,x.service_name,x.place].join(' ').toLocaleLowerCase('es-AR');const statusLabels={pending:'Pendiente',confirmed:'Confirmado',completed:'Realizado',cancelled:'Cancelado'};const vals=[x.customer_name+' · '+x.phone,x.appointment_date+' · '+String(x.appointment_time).slice(0,5),x.service_name+' · '+x.place,statusLabels[x.status]||x.status];vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===3)td.dataset.status=x.status;tr.append(td);});const td=document.createElement('td');if(x.status==='pending'||x.status==='confirmed'){const btn=document.createElement('button');btn.textContent=x.status==='pending'?'Confirmar':'Marcar realizado';btn.addEventListener('click',async()=>{btn.disabled=true;const next=x.status==='pending'?'confirmed':'completed';const {error}=await supabase.from('appointments').update({status:next}).eq('id',x.id);if(error){say(error.message);btn.disabled=false;}else{say(next==='completed'?'Turno completado. Se acreditó el punto.':'Turno confirmado.');await loadAdminExtras();}});td.append(btn);const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.addEventListener('click',async()=>{if(!confirm('¿Cancelar este turno?'))return;cancel.disabled=true;const {error}=await supabase.from('appointments').update({status:'cancelled'}).eq('id',x.id);if(error){say(error.message);cancel.disabled=false;}else await loadAdminExtras();});td.append(cancel);}else{const state=document.createElement('span');state.className='admin-booking-locked';state.textContent=x.status==='completed'?'✓ Finalizado':'— Sin acciones';td.append(state);}tr.append(td);tbody.append(tr);});table.append(tbody);b.append(table);applyAdminBookingFilters();
-      const rb=document.getElementById('adminReviews');rb.replaceChildren();(reviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const ok=document.createElement('button');ok.textContent='Publicar';ok.onclick=async()=>{const {error}=await supabase.from('customer_reviews').update({approved:true}).eq('id',r.id);if(error)say(error.message);else{loadAdminExtras();loadPublicContent();}};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id);if(error)say(error.message);else loadAdminExtras();};row.append(t,ok,del);rb.append(row);});if(!reviews?.length)rb.textContent='No hay opiniones pendientes.';
+      await renderAdminReviewBlock('adminReviews',reviews||[],false);
       await loadWaitlistAdmin();
     }catch(err){say(err.message||'No se pudo cargar el panel.');}
   }
