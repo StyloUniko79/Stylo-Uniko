@@ -227,12 +227,14 @@ body:not(.role-selected)>.wa-float{display:none}
 @media(max-width:700px){
   .nav nav{flex:1;min-width:0;overflow-x:auto;justify-content:flex-start;white-space:nowrap;scrollbar-width:none}
   .nav nav::-webkit-scrollbar{display:none}
-  .wa-float{bottom:88px;right:12px;padding:10px 13px;font-size:.8rem}
+  /* En móvil, cambiar perfil queda por encima de la barra fija. WhatsApp flotante se oculta porque ya está en la barra inferior. */
+  .role-switch{left:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:51}
+  .wa-float{display:none}
   .stylo-mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:49;display:grid;grid-template-columns:1.15fr 1fr;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#101014f2;border-top:1px solid #383840;backdrop-filter:blur(12px)}
   .stylo-mobile-cta a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;font-size:.78rem;font-weight:900;letter-spacing:.02em}
   .stylo-mobile-cta .book{background:var(--red);color:white}
   .stylo-mobile-cta .chat{border:1px solid #168b50;color:#fff;background:#168b5022}
-  body{padding-bottom:76px}
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
