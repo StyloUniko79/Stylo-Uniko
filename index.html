@@ -464,6 +464,11 @@ body.admin-route .admin-topbar{padding-right:76px}
 @media(prefers-reduced-motion:reduce){.real-photo img,.btn,.nav nav a{transition:none!important}.real-photo:hover img,.btn:hover{transform:none}}
 
 </style>
+
+/* STYLO ÚNIKO · renovación de turnos */
+.stylo-booking-intro{padding:0 0 17px;margin-bottom:10px;border-bottom:1px solid #34343b}.stylo-booking-kicker,.stylo-agenda-eyebrow{display:inline-block;color:#ff555b;font-size:.68rem;font-weight:900;letter-spacing:.16em}.stylo-booking-intro h3{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.1;margin:8px 0;color:#fff}.stylo-booking-intro p{color:#bdbdc6;margin:0;font-size:.9rem}.stylo-booking-steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.stylo-booking-steps span{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #383840;border-radius:99px;background:#101014;color:#ddd;font-size:.72rem;font-weight:700}.stylo-booking-steps b{color:#ff555b}.booking-card{border-radius:18px;box-shadow:0 16px 45px #0005}.booking-card input:focus,.booking-card select:focus{outline:2px solid #ed1c24;outline-offset:2px;border-color:#ed1c24}.booking-card .btn.primary{width:100%;min-height:48px;font-weight:900;letter-spacing:.04em;border-radius:10px}.booking-status{line-height:1.5}.stylo-agenda-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 12px}.stylo-agenda-toolbar h4{margin:4px 0 0;font-size:1.05rem;color:#fff}.stylo-agenda-switch{display:flex;gap:5px;padding:4px;background:#09090c;border:1px solid #36363e;border-radius:11px}.stylo-agenda-switch button{border:0;background:transparent;color:#aaa;padding:9px 12px;border-radius:8px;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}.stylo-agenda-switch button.is-active{background:#ed1c24;color:#fff;box-shadow:0 4px 14px #ed1c2440}.stylo-agenda-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.stylo-agenda-metric{background:linear-gradient(145deg,#19191f,#101014);border:1px solid #34343d;border-radius:12px;padding:11px}.stylo-agenda-metric b{display:block;font-size:1.35rem;color:#fff}.stylo-agenda-metric span{display:block;color:#aaa;font-size:.7rem;margin-top:3px}.stylo-agenda-calendar{border:1px solid #34343d;background:#101014;border-radius:15px;padding:14px;margin:12px 0}.stylo-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.stylo-calendar-head strong{font-size:1rem;text-transform:capitalize}.stylo-calendar-head button{border:1px solid #444;background:#202026;color:#fff;border-radius:8px;padding:8px 12px;font-size:1rem}.stylo-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.stylo-calendar-weekday{text-align:center;color:#888;font-size:.68rem;font-weight:800;padding:5px 0}.stylo-calendar-day{min-height:66px;border:1px solid #303038;border-radius:9px;background:#17171c;color:#ddd;padding:6px;text-align:left;cursor:pointer;position:relative}.stylo-calendar-day.is-muted{opacity:.35}.stylo-calendar-day.is-today{border-color:#ed1c24}.stylo-calendar-day.is-selected{background:#3a171a;border-color:#ff4b52;box-shadow:inset 0 0 0 1px #ff4b52}.stylo-calendar-day b{font-size:.78rem}.stylo-calendar-day small{display:block;color:#ff777c;font-size:.65rem;margin-top:6px}.stylo-calendar-details{margin-top:14px;border-top:1px solid #333;padding-top:12px}.stylo-calendar-details h5{margin:0 0 9px;font-size:.9rem}.stylo-calendar-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#19191f;border:1px solid #333;border-radius:9px;margin-top:7px;font-size:.8rem}.stylo-calendar-item strong{color:#fff}.stylo-calendar-item span{color:#bbb}.stylo-calendar-empty{color:#999;font-size:.82rem;padding:10px 0}.stylo-agenda-calendar[hidden]{display:none!important}
+@media(max-width:650px){.stylo-agenda-toolbar{align-items:flex-start;flex-direction:column}.stylo-agenda-switch{width:100%}.stylo-agenda-switch button{flex:1}.stylo-agenda-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stylo-calendar-day{min-height:52px;padding:4px}.stylo-calendar-day small{font-size:.58rem}.stylo-booking-steps{gap:5px}.stylo-booking-steps span{font-size:.65rem;padding:6px 8px}}
+
 </head>
 <body class="role-selected">
 <a class="stylo-skip-link" href="#inicio">Saltar al contenido principal</a>
@@ -530,7 +535,8 @@ body.admin-route .admin-topbar{padding-right:76px}
 <section id="reservas"><div class="wrap">
  <div class="section-head"><small>TURNOS</small><h2>Reservá tu lugar</h2><p>Atención todos los días de 10:00 a 20:30. Dejamos hasta 1 hora y media entre turnos para contemplar traslados a domicilio.</p></div>
  <div class="booking-grid"><form class="booking-card" id="bookingForm">
-  <label for="bookingName">Tu nombre</label><input id="bookingName" maxlength="70" required placeholder="Nombre y apellido">
+   <div class="stylo-booking-intro"><span class="stylo-booking-kicker">RESERVA ONLINE</span><h3>Tu próximo corte empieza acá.</h3><p>Completá tus datos, elegí el servicio y encontrá un horario disponible.</p><div class="stylo-booking-steps"><span><b>01</b> Tus datos</span><span><b>02</b> Servicio</span><span><b>03</b> Día y hora</span></div></div>
+  <label for="bookingName">Tu nombre</label><input id="bookingName" maxlength="70" required placeholder="Nombre y apellido" autocomplete="name">
   <label for="bookingPhone">WhatsApp</label><input id="bookingPhone" type="tel" maxlength="30" required placeholder="Tu número de contacto">
   <label for="bookingReferrerPhone">¿Quién te recomendó? (WhatsApp, opcional)</label><input id="bookingReferrerPhone" type="tel" maxlength="30" placeholder="Número de quien te recomendó">
   <label for="bookingCoupon">Cupón de descuento (opcional)</label><div class="coupon-entry"><input id="bookingCoupon" type="text" maxlength="30" placeholder="Ej. STYLO10" autocomplete="off"><button class="admin-secondary" id="applyCoupon" type="button">APLICAR</button></div><p id="couponStatus" class="note" role="status" aria-live="polite"></p>
@@ -616,7 +622,10 @@ body.admin-route .admin-topbar{padding-right:76px}
         <label>Desde <input id="adminBookingFrom" type="date"></label><label>Hasta <input id="adminBookingTo" type="date"></label>
         <button type="button" class="admin-secondary" id="adminBookingFiltersClear">Limpiar filtros</button>
        </div>
+       <div class="stylo-agenda-toolbar"><div><span class="stylo-agenda-eyebrow">TU ORGANIZACIÓN</span><h4>Vista de agenda</h4></div><div class="stylo-agenda-switch" role="group" aria-label="Cambiar vista de agenda"><button type="button" class="is-active" id="styloAgendaListBtn" aria-pressed="true">☷ Lista</button><button type="button" id="styloAgendaCalendarBtn" aria-pressed="false">▦ Calendario</button></div></div>
+       <div class="stylo-agenda-metrics" id="styloAgendaMetrics" aria-live="polite"></div>
        <p class="admin-agenda-count" id="adminBookingCount" aria-live="polite"></p>
+       <div id="styloAgendaCalendar" class="stylo-agenda-calendar" hidden></div>
        <div id="adminBookings"></div></div>
       <div class="admin-subpanel"><h3>Lista de espera</h3><p class="note">Personas para contactar cuando se libera un horario.</p><div id="adminWaitlist"></div></div>
      </section>
@@ -896,7 +905,7 @@ body.admin-route .admin-topbar{padding-right:76px}
     try{await requireAdmin(); await loadTransformations();
       const results=await Promise.all([
         supabase.from('barber_services').select('service_name,price').order('id'),
-        supabase.from('appointments').select('*').order('appointment_date',{ascending:true}).order('appointment_time',{ascending:true}).limit(100),
+        supabase.from('appointments').select('*').order('appointment_date',{ascending:false}).order('appointment_time',{ascending:false}).limit(200),
         supabase.from('customer_reviews').select('*').eq('approved',false).order('created_at',{ascending:false}),
         supabase.from('appointments').select('*',{count:'exact',head:true}),
         supabase.from('appointments').select('*',{count:'exact',head:true}).eq('status','pending'),
@@ -922,7 +931,7 @@ body.admin-route .admin-topbar{padding-right:76px}
     const to=document.getElementById('adminBookingTo')?.value||'';
     const rows=[...document.querySelectorAll('#adminBookings .admin-booking-row')];let visible=0;
     rows.forEach(row=>{const match=(!search||row.dataset.search.includes(search))&&(status==='all'||row.dataset.status===status)&&(!from||row.dataset.date>=from)&&(!to||row.dataset.date<=to);row.hidden=!match;if(match)visible++;});
-    const count=document.getElementById('adminBookingCount');if(count)count.textContent=`Mostrando ${visible} de ${rows.length} turnos cargados (máximo 100).`;
+    const count=document.getElementById('adminBookingCount');if(count)count.textContent=`Mostrando ${visible} de ${rows.length} turnos cargados (máximo 200, ordenados por fecha más reciente).`;window.styloRefreshAgendaViews?.();
   }
   ['adminBookingSearch','adminBookingStatus','adminBookingFrom','adminBookingTo'].forEach(id=>document.getElementById(id)?.addEventListener('input',applyAdminBookingFilters));
   document.getElementById('adminBookingFiltersClear')?.addEventListener('click',()=>{['adminBookingSearch','adminBookingFrom','adminBookingTo'].forEach(id=>document.getElementById(id).value='');document.getElementById('adminBookingStatus').value='all';applyAdminBookingFilters();});
@@ -1140,6 +1149,37 @@ body.admin-route .admin-topbar{padding-right:76px}
   }
 })();
 </script>
+
+
+<script>
+(()=>{
+  const $=id=>document.getElementById(id);
+  let agendaView='list',calendarMonth=new Date(),selectedDay='';
+  const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const parseDate=v=>{const [y,m,d]=String(v||'').split('-').map(Number);return y&&m&&d?new Date(y,m-1,d):null;};
+  const safe=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  function visibleRows(){return [...document.querySelectorAll('#adminBookings .admin-booking-row')].filter(r=>!r.hidden);}
+  function updateMetrics(){const rows=visibleRows(),counts={pending:0,confirmed:0,completed:0,cancelled:0};rows.forEach(r=>counts[r.dataset.status]=(counts[r.dataset.status]||0)+1);const host=$('styloAgendaMetrics');if(!host)return;host.replaceChildren();[['Pendientes',counts.pending],['Confirmados',counts.confirmed],['Realizados',counts.completed],['Cancelados',counts.cancelled]].forEach(([label,n])=>{const card=safe('div','stylo-agenda-metric');card.append(safe('b','',String(n)),safe('span','',label));host.append(card);});}
+  function renderCalendar(){const host=$('styloAgendaCalendar');if(!host)return;host.replaceChildren();const rows=visibleRows(),byDate=new Map();rows.forEach(r=>{const d=r.dataset.date;if(!d)return;if(!byDate.has(d))byDate.set(d,[]);byDate.get(d).push(r);});
+    const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth(),first=new Date(year,month,1),start=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate();
+    const head=safe('div','stylo-calendar-head'),prev=safe('button','','‹'),label=safe('strong','',calendarMonth.toLocaleDateString('es-AR',{month:'long',year:'numeric'})),next=safe('button','','›');prev.type=next.type='button';prev.setAttribute('aria-label','Mes anterior');next.setAttribute('aria-label','Mes siguiente');prev.onclick=()=>{calendarMonth=new Date(year,month-1,1);renderCalendar();};next.onclick=()=>{calendarMonth=new Date(year,month+1,1);renderCalendar();};head.append(prev,label,next);host.append(head);
+    const grid=safe('div','stylo-calendar-grid');['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(x=>grid.append(safe('div','stylo-calendar-weekday',x)));
+    for(let i=0;i<42;i++){const dayNum=i-start+1;const inMonth=dayNum>=1&&dayNum<=days;const d=new Date(year,month,dayNum);const key=dateKey(d),list=byDate.get(key)||[];const btn=safe('button','stylo-calendar-day'+(!inMonth?' is-muted':'')+(key===dateKey(new Date())?' is-today':'')+(key===selectedDay?' is-selected':''));btn.type='button';btn.disabled=!inMonth;btn.append(safe('b','',String(d.getDate())));if(list.length)btn.append(safe('small','',list.length+' turno'+(list.length===1?'':'s')));btn.onclick=()=>{selectedDay=key;renderCalendar();};grid.append(btn);}
+    host.append(grid);if(!selectedDay||!byDate.has(selectedDay)){selectedDay=byDate.has(dateKey(new Date()))?dateKey(new Date()):(byDate.keys().next().value||dateKey(new Date()));}
+    const detail=safe('div','stylo-calendar-details'),chosen=parseDate(selectedDay);detail.append(safe('h5','',chosen?chosen.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}):'Turnos del día'));const dayRows=byDate.get(selectedDay)||[];
+    if(!dayRows.length)detail.append(safe('p','stylo-calendar-empty','No hay turnos que coincidan con los filtros para este día.'));
+    dayRows.forEach(r=>{const cells=r.querySelectorAll('td'),item=safe('div','stylo-calendar-item'),left=safe('div'),right=safe('span');left.append(safe('strong','',cells[0]?.textContent||'Cliente'),safe('div','',((cells[2]?.textContent||'')+' · '+(cells[3]?.textContent||''))));right.textContent=(cells[1]?.textContent||'').split('·').slice(-1)[0].trim();item.append(left,right);detail.append(item);});host.append(detail);
+  }
+  function setView(view){agendaView=view;const cal=$('styloAgendaCalendar'),table=$('adminBookings'),listBtn=$('styloAgendaListBtn'),calBtn=$('styloAgendaCalendarBtn');if(!cal||!table)return;const isCal=view==='calendar';cal.hidden=!isCal;table.hidden=isCal;listBtn?.classList.toggle('is-active',!isCal);calBtn?.classList.toggle('is-active',isCal);listBtn?.setAttribute('aria-pressed',String(!isCal));calBtn?.setAttribute('aria-pressed',String(isCal));if(isCal)renderCalendar();}
+  window.styloRefreshAgendaViews=()=>{updateMetrics();if(agendaView==='calendar')renderCalendar();};
+  document.addEventListener('DOMContentLoaded',()=>{
+    $('styloAgendaListBtn')?.addEventListener('click',()=>setView('list'));$('styloAgendaCalendarBtn')?.addEventListener('click',()=>setView('calendar'));
+    // Keep the original booking form, RPC and field IDs intact; add a live, readable selection summary.
+    const form=$('bookingForm');if(form){const summary=safe('div','stylo-booking-summary');summary.setAttribute('aria-live','polite');summary.innerHTML='<span>RESUMEN DE TU RESERVA</span><strong>Elegí un servicio para comenzar</strong><small>El precio se actualiza según el servicio seleccionado.</small>';const preview=$('bookingPricePreview');preview?.insertAdjacentElement('afterend',summary);const refresh=()=>{const service=$('bookingService')?.value||'Sin seleccionar',place=$('bookingPlace')?.value||'A coordinar',date=$('bookingDate')?.value,time=$('bookingTime')?.value;const dateText=date?parseDate(date)?.toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'}):'Día pendiente';const price=preview?.textContent||'Precio a confirmar';summary.replaceChildren(safe('span','', 'RESUMEN DE TU RESERVA'),safe('strong','',service),safe('small','',place+' · '+dateText+' · '+(time||'Horario pendiente')+' · '+price));};['bookingService','bookingPlace','bookingDate','bookingTime'].forEach(id=>$(id)?.addEventListener('change',refresh));refresh();}
+  });
+})();
+</script>
+<style>.stylo-booking-summary{display:grid;gap:4px;margin:10px 0 14px;padding:12px 14px;background:#101014;border:1px solid #383840;border-left:3px solid #ed1c24;border-radius:10px}.stylo-booking-summary span{font-size:.65rem;letter-spacing:.13em;font-weight:900;color:#ff6268}.stylo-booking-summary strong{font-size:.92rem;color:#fff}.stylo-booking-summary small{font-size:.76rem;color:#aaa;line-height:1.5}</style>
 
 </body>
 </html>
