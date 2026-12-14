@@ -916,7 +916,7 @@ body.admin-route .admin-topbar{padding-right:76px}
       if(error){out.textContent=error.message.includes('duplicate')?'Ese horario acaba de ocuparse. Elegí otro.':error.message;await refreshSlots();return;}
       out.replaceChildren();
       if(place==='A domicilio'){
-        const message=`Hola STYLO ÚNIKO, acabo de solicitar un turno a domicilio.\nNombre: ${customerName}\nWhatsApp: ${customerPhone}\nServicio: ${service}\nFecha: ${date}\nHorario: ${time}\nQuiero coordinar la dirección y el lugar del servicio.`;
+        const message=`Hola, STYLO ÚNIKO. Te escribo por el turno a domicilio que acabo de reservar.\n\nNombre: ${customerName}\nMi WhatsApp: ${customerPhone}\nServicio: ${service}\nFecha: ${date}\nHorario: ${time}\n\nQuiero coordinar la dirección y los detalles que faltan para terminar de confirmar mi turno. ¡Gracias!`;
         const url='https://wa.me/5491125999561?text='+encodeURIComponent(message);
         const notice=document.createElement('p');
         notice.textContent='¡Turno solicitado! Para coordinar la dirección, tocá el botón de WhatsApp:';
