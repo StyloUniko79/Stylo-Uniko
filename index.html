@@ -71,6 +71,11 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
 .admin-divider{border:0;border-top:1px solid #333;margin:20px 0}
 @media(max-width:500px){.admin-box{padding:18px}}
 
+
+/* Reservas, precios y reseñas */
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.booking-card,.review-card{background:var(--panel);border:1px solid #303036;border-radius:12px;padding:22px}.booking-card label{display:block;margin:12px 0 5px;color:#ddd}.booking-card input,.booking-card select,.booking-card textarea{width:100%;padding:12px;border:1px solid #444;background:#0b0b0d;color:#fff;border-radius:7px;font:inherit}.booking-card button{cursor:pointer}.booking-status{color:#f7f7f7;min-height:1.4em;margin-top:12px}.price-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.price-item{background:var(--panel);padding:20px;border:1px solid #303036;border-radius:10px}.price-item b{color:var(--red);font-size:1.35rem}.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.review-card p{color:#ddd}.review-card strong{color:var(--red)}.admin-table{width:100%;border-collapse:collapse;font-size:.88rem}.admin-table th,.admin-table td{padding:9px;border-bottom:1px solid #333;text-align:left;vertical-align:top}.admin-table button{padding:6px 9px;background:#29292f;color:#fff;border:1px solid #555;border-radius:5px;margin:2px}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#101013;border:1px solid #333;padding:13px;border-radius:8px}.stat b{display:block;color:var(--red);font-size:1.5rem}.wa-float{position:fixed;right:18px;bottom:18px;z-index:50;background:#168b50;color:white;padding:13px 17px;border-radius:30px;font-weight:800;box-shadow:0 5px 20px #0008}
+@media(max-width:700px){.booking-grid,.price-list,.reviews-grid{grid-template-columns:1fr}.admin-table{display:block;overflow-x:auto}.admin-stats{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -80,7 +85,7 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
    <span class="brand-mark"><img src="logo.png" alt="" width="43" height="43"></span>
    <span class="brand-name">STYLO <span>UNIKO</span></span>
   </a>
-  <nav><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav>
+  <nav><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#reservas">Reservar</a><a href="#contacto">Contacto</a></nav>
  </div>
 </header>
 <main>
@@ -115,18 +120,36 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
 <section id="servicios"><div class="wrap">
  <div class="section-head"><small>LO QUE HAGO</small><h2>Servicios</h2><p>Atención en mi casa o a domicilio. Consultá disponibilidad.</p></div>
  <div class="services">
-  <article class="service"><b>01</b><h3>Corte · $10.000</h3><p>Cortes personalizados. Podés venir a mi casa o coordinar a domicilio.</p></article>
-  <article class="service"><b>02</b><h3>Degradado</h3><p>Transiciones prolijas y terminaciones cuidadas.</p></article>
-  <article class="service"><b>03</b><h3>Perfilado</h3><p>Detalles y retoques para completar el look.</p></article>
+  <article class="service"><b>01</b><h3>Corte clásico</h3><p>Cortes personalizados. Podés venir a mi casa o coordinar a domicilio.</p><strong class="service-price" data-service="Corte clásico">$10.000</strong></article>
+  <article class="service"><b>02</b><h3>Degradado</h3><p>Transiciones prolijas y terminaciones cuidadas.</p><strong class="service-price" data-service="Degradado">$10.000</strong></article>
+  <article class="service"><b>03</b><h3>Perfilado</h3><p>Detalles y retoques para completar el look.</p><strong class="service-price" data-service="Perfilado">$10.000</strong></article>
  </div>
 </div></section>
+
+<section id="reservas"><div class="wrap">
+ <div class="section-head"><small>TURNOS</small><h2>Reservá tu lugar</h2><p>Atención todos los días de 10:00 a 20:30. Dejamos hasta 1 hora y media entre turnos para contemplar traslados a domicilio.</p></div>
+ <div class="booking-grid"><form class="booking-card" id="bookingForm">
+  <label for="bookingName">Tu nombre</label><input id="bookingName" maxlength="70" required placeholder="Nombre y apellido">
+  <label for="bookingPhone">WhatsApp</label><input id="bookingPhone" type="tel" maxlength="30" required placeholder="Tu número de contacto">
+  <label for="bookingService">Servicio</label><select id="bookingService" required><option value="Corte clásico">Corte clásico</option><option value="Degradado">Degradado</option><option value="Perfilado">Perfilado</option></select>
+  <label for="bookingPlace">Modalidad</label><select id="bookingPlace"><option value="En barbería">En barbería</option><option value="A domicilio">A domicilio</option></select>
+  <label for="bookingDate">Día</label><input id="bookingDate" type="date" required>
+  <label for="bookingTime">Horario disponible</label><select id="bookingTime" required><option value="">Elegí primero un día</option></select>
+  <button class="btn primary" type="submit">SOLICITAR TURNO</button><p class="booking-status" id="bookingStatus" role="status"></p>
+ </form><div class="booking-card"><h3>¿Preferís coordinar por WhatsApp?</h3><p>También podés escribirme directamente. Los turnos a domicilio se coordinan según la zona.</p><a class="btn primary" href="https://wa.me/5491125999561" target="_blank" rel="noopener">ESCRIBIR POR WHATSAPP</a><p class="note">Los turnos quedan solicitados y sujetos a confirmación.</p></div></div>
+</div></section>
+<section id="opiniones"><div class="wrap"><div class="section-head"><small>CLIENTES</small><h2>Opiniones</h2><p>Compartí tu experiencia después del corte.</p></div><div class="reviews-grid" id="reviewsList"><p class="note">Todavía no hay opiniones publicadas.</p></div>
+<form class="booking-card" id="reviewForm" style="margin-top:20px"><h3>Dejá tu opinión</h3><label for="reviewName">Tu nombre</label><input id="reviewName" maxlength="60" required><label for="reviewText">Tu opinión</label><textarea id="reviewText" maxlength="500" rows="3" required></textarea><button class="btn primary" type="submit">ENVIAR OPINIÓN</button><p class="booking-status" id="reviewStatus" role="status"></p></form>
+</div></section>
+
 <section id="contacto"><div class="wrap"><div class="contact">
- <div><div class="eyebrow">¿Listo para tu próximo corte?</div><h2>Hablemos.</h2><p>Corte: $10.000 · Atención en mi casa o a domicilio. Encontrame en Instagram para coordinar tu turno.</p></div>
- <a class="btn primary" href="https://www.instagram.com/StyloUniko.79/" target="_blank" rel="noopener">CONSULTAR POR INSTAGRAM</a>
+ <div><div class="eyebrow">¿Listo para tu próximo corte?</div><h2>Hablemos.</h2><p>Atención todos los días. Reservá online o escribime por WhatsApp para coordinar tu corte.</p></div>
+ <a class="btn primary" href="https://wa.me/5491125999561" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP</a>
 </div></div></section>
 </main>
 <footer><div class="wrap footer-inner"><span><strong>STYLO UNIKO</strong> · Barbería</span><span>© 2026 · Todos los derechos reservados</span>
 <button class="admin-link" id="openAdmin" type="button">ADMIN</button></div></footer>
+<a class="wa-float" href="https://wa.me/5491125999561" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">WHATSAPP</a>
 
 <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
  <div class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
@@ -154,6 +177,10 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
    <hr class="admin-divider">
    <h3>Fotos agregadas</h3>
    <div id="adminPhotoList" class="admin-photo-list"></div>
+   <hr class="admin-divider"><h3>Precios de servicios</h3><div id="adminPrices"></div><button class="admin-secondary" id="savePrices" type="button">GUARDAR PRECIOS</button>
+   <hr class="admin-divider"><h3>Estadísticas</h3><div class="admin-stats" id="adminStats"></div>
+   <hr class="admin-divider"><h3>Reservas</h3><div id="adminBookings"></div>
+   <hr class="admin-divider"><h3>Opiniones pendientes</h3><div id="adminReviews"></div>
   </div>
   <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
  </div>
@@ -199,8 +226,8 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
     const signedIn = Boolean(session);
     loginForm.classList.toggle("admin-hidden", signedIn);
     dashboard.classList.toggle("admin-hidden", !signedIn);
-    intro.textContent = signedIn ? "Administrá el portfolio de STYLO UNIKO." : "Ingresá con el correo y la contraseña de tu cuenta.";
-    if (signedIn) loadPhotos();
+    intro.textContent = signedIn ? "Administrá fotos, precios, reservas y opiniones de STYLO UNIKO." : "Ingresá con el correo y la contraseña de tu cuenta.";
+    if (signedIn) { loadPhotos(); loadAdminExtras(); }
   }
 
   async function requireAdmin() {
@@ -276,6 +303,64 @@ footer{padding:28px 0;border-top:1px solid #29292e;color:var(--muted);font-size:
       say(error.message || "No se pudieron cargar las fotos.");
     }
   }
+
+
+  const bookingDate = document.getElementById("bookingDate");
+  const bookingTime = document.getElementById("bookingTime");
+  const todayLocal = new Date();
+  const localDate = new Date(todayLocal.getTime() - todayLocal.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  bookingDate.min = localDate;
+  const slots = ["10:00","11:30","13:00","14:30","16:00","17:30","19:00"];
+  async function refreshSlots(){
+    bookingTime.innerHTML = '<option value="">Cargando horarios...</option>';
+    if(!supabase || !bookingDate.value){bookingTime.innerHTML='<option value="">Elegí un día</option>';return;}
+    const {data,error}=await supabase.rpc('get_booked_slots',{p_date:bookingDate.value});
+    if(error){bookingTime.innerHTML='<option value="">No se pudieron consultar horarios</option>';return;}
+    const busy=new Set((data||[]).map(x=>x.appointment_time));
+    const now=new Date(); const currentHHMM=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'); const available=slots.filter(t=>!busy.has(t) && (bookingDate.value!==localDate || t>currentHHMM));
+    bookingTime.innerHTML=available.length?'':'<option value="">No hay horarios disponibles</option>';
+    available.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;bookingTime.append(o);});
+  }
+  bookingDate.addEventListener('change',refreshSlots);
+  document.getElementById('bookingForm').addEventListener('submit',async e=>{
+    e.preventDefault(); const out=document.getElementById('bookingStatus');
+    if(!supabase){out.textContent='El sistema de reservas todavía no está configurado.';return;}
+    const payload={p_customer_name:document.getElementById('bookingName').value.trim(),p_phone:document.getElementById('bookingPhone').value.trim(),p_service:document.getElementById('bookingService').value,p_place:document.getElementById('bookingPlace').value,p_date:bookingDate.value,p_time:bookingTime.value};
+    out.textContent='Enviando solicitud...';const {error}=await supabase.rpc('book_appointment',payload);
+    if(error){out.textContent=error.message.includes('duplicate')?'Ese horario acaba de ocuparse. Elegí otro.':error.message;await refreshSlots();return;}
+    out.textContent='¡Solicitud enviada! Te voy a confirmar el turno por WhatsApp.';e.target.reset();bookingDate.min=localDate;bookingTime.innerHTML='<option value="">Elegí primero un día</option>';
+  });
+  document.getElementById('reviewForm').addEventListener('submit',async e=>{
+    e.preventDefault();const out=document.getElementById('reviewStatus');if(!supabase){out.textContent='Sistema no configurado.';return;}
+    const {error}=await supabase.from('customer_reviews').insert({customer_name:document.getElementById('reviewName').value.trim(),review_text:document.getElementById('reviewText').value.trim()});
+    out.textContent=error?error.message:'¡Gracias! Tu opinión quedó pendiente de aprobación.';if(!error)e.target.reset();
+  });
+  async function loadPublicContent(){
+    if(!supabase)return;
+    const {data:prices}=await supabase.from('barber_services').select('service_name,price').order('id');
+    if(prices){prices.forEach(x=>{document.querySelectorAll('[data-service="'+CSS.escape(x.service_name)+'"]').forEach(el=>el.textContent='$'+Number(x.price).toLocaleString('es-AR'));});const sel=document.getElementById('bookingService');sel.innerHTML='';prices.forEach(x=>{const o=document.createElement('option');o.value=x.service_name;o.textContent=x.service_name+' · $'+Number(x.price).toLocaleString('es-AR');sel.append(o);});}
+    const {data:reviews}=await supabase.from('customer_reviews').select('id,customer_name,review_text').eq('approved',true).order('created_at',{ascending:false}).limit(12);
+    const list=document.getElementById('reviewsList');list.replaceChildren();(reviews||[]).forEach(r=>{const card=document.createElement('article');card.className='review-card';const name=document.createElement('strong');name.textContent=r.customer_name;const p=document.createElement('p');p.textContent=r.review_text;card.append(name,p);list.append(card);});if(!reviews?.length)list.textContent='Todavía no hay opiniones publicadas.';
+  }
+  async function loadAdminExtras(){
+    try{await requireAdmin();
+      const [{data:prices},{data:bookings},{data:reviews},{count:total},{count:pending}]=await Promise.all([
+        supabase.from('barber_services').select('service_name,price').order('id'),
+        supabase.from('appointments').select('*').order('appointment_date',{ascending:true}).order('appointment_time',{ascending:true}).limit(100),
+        supabase.from('customer_reviews').select('*').eq('approved',false).order('created_at',{ascending:false}),
+        supabase.from('appointments').select('*',{count:'exact',head:true}),
+        supabase.from('appointments').select('*',{count:'exact',head:true}).eq('status','pending')
+      ]);
+      const priceBox=document.getElementById('adminPrices');priceBox.replaceChildren();(prices||[]).forEach(x=>{const label=document.createElement('label');label.textContent=x.service_name+' ($)';const input=document.createElement('input');input.type='number';input.min='0';input.dataset.service=x.service_name;input.value=x.price;input.style.cssText='width:100%;padding:10px;background:#0b0b0d;color:white;border:1px solid #444;border-radius:6px;margin:5px 0 12px';priceBox.append(label,input);});
+      document.getElementById('adminStats').innerHTML='<div class="stat"><b>'+ (total||0) +'</b>Reservas</div><div class="stat"><b>'+ (pending||0) +'</b>Pendientes</div><div class="stat"><b>'+ (reviews||[]).length +'</b>Opiniones por aprobar</div>';
+      const b=document.getElementById('adminBookings');b.replaceChildren();const table=document.createElement('table');table.className='admin-table';table.innerHTML='<thead><tr><th>Cliente</th><th>Fecha / hora</th><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead>';const tbody=document.createElement('tbody');(bookings||[]).forEach(x=>{const tr=document.createElement('tr');const vals=[x.customer_name+' · '+x.phone,x.appointment_date+' · '+String(x.appointment_time).slice(0,5),x.service_name+' · '+x.place,x.status];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});const td=document.createElement('td');const btn=document.createElement('button');btn.textContent=x.status==='confirmed'?'Pendiente':'Confirmar';btn.addEventListener('click',async()=>{const {error}=await supabase.from('appointments').update({status:x.status==='confirmed'?'pending':'confirmed'}).eq('id',x.id);if(error)say(error.message);else loadAdminExtras();});const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.addEventListener('click',async()=>{const {error}=await supabase.from('appointments').update({status:'cancelled'}).eq('id',x.id);if(error)say(error.message);else loadAdminExtras();});td.append(btn,cancel);tr.append(td);tbody.append(tr);});table.append(tbody);b.append(table);
+      const rb=document.getElementById('adminReviews');rb.replaceChildren();(reviews||[]).forEach(r=>{const row=document.createElement('div');row.className='admin-photo-row';const t=document.createElement('span');t.textContent=r.customer_name+': '+r.review_text;const ok=document.createElement('button');ok.textContent='Publicar';ok.onclick=async()=>{const {error}=await supabase.from('customer_reviews').update({approved:true}).eq('id',r.id);if(error)say(error.message);else{loadAdminExtras();loadPublicContent();}};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=async()=>{const {error}=await supabase.from('customer_reviews').delete().eq('id',r.id);if(error)say(error.message);else loadAdminExtras();};row.append(t,ok,del);rb.append(row);});if(!reviews?.length)rb.textContent='No hay opiniones pendientes.';
+    }catch(err){say(err.message||'No se pudo cargar el panel.');}
+  }
+  document.getElementById('savePrices').addEventListener('click',async()=>{try{await requireAdmin();const inputs=[...document.querySelectorAll('#adminPrices input')];for(const input of inputs){const {error}=await supabase.from('barber_services').update({price:Number(input.value)}).eq('service_name',input.dataset.service);if(error)throw error;}say('Precios actualizados.');loadPublicContent();}catch(e){say(e.message);}});
+  const oldShowSession=showSession;
+  // Refrescar el contenido público y los extras al iniciar sesión.
+  if(supabase){loadPublicContent();}
 
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
