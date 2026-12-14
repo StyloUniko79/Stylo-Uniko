@@ -165,6 +165,17 @@ body:not(.role-selected)>.wa-float{display:none}
 @media(max-width:560px){.admin-overlay{padding:0}.admin-box{height:100dvh;width:100%;border-radius:0;border:0}.admin-close{position:fixed;top:8px;right:8px;margin:0;background:#28282f}.admin-topbar{display:block;padding:24px 58px 17px 17px}.admin-heading{padding:0}.admin-heading h2{font-size:1.55rem}.admin-top-actions{justify-content:flex-start;margin-top:14px}.admin-top-actions button{font-size:.67rem;padding:9px}.admin-main-content{padding:20px 13px 32px}.admin-section-intro h3{font-size:1.35rem}.admin-stats{gap:8px}.admin-stats .stat{min-height:88px;padding:12px}.admin-stats .stat b{font-size:1.1rem}.admin-quick-grid{grid-template-columns:1fr}.admin-subpanel{padding:15px}.admin-photo-row{flex-wrap:wrap}.admin-photo-row span{flex-basis:100%}.admin-service-add{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.admin-panel-section.active{animation:none}.admin-tab-button{transition:none}}
 
+
+.client-history{margin-top:18px;padding:16px;border:1px solid #33333d;border-radius:16px;background:linear-gradient(145deg,#17171c,#101014)}
+.client-history-head,.client-history-item-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.client-history-head h3{margin:0 0 5px;color:#fff}.client-history-head .client-muted{margin:0}
+.client-history-list{display:grid;gap:9px;margin-top:14px}
+.client-history-item{padding:13px;border:1px solid #303039;border-radius:12px;background:#0d0d11}
+.client-history-item strong{color:#fff}.client-history-item p{margin:7px 0 0}
+.client-history-status{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:5px 8px;border-radius:999px;background:#28282f;color:#ddd}
+.client-history-status.status-completed{color:#72dfa5;background:#153323}.client-history-status.status-cancelled{color:#ff8589;background:#391b20}.client-history-status.status-confirmed{color:#9cc7ff;background:#192a40}.client-history-status.status-pending{color:#ffd28a;background:#392d18}
+.client-history-price{font-weight:800;color:#ff6268;font-size:.9rem}
+@media(max-width:520px){.client-history{padding:12px}.client-history-head{align-items:flex-start;flex-direction:column}.client-history-head button{width:100%}.client-history-item-top{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -244,7 +255,12 @@ body:not(.role-selected)>.wa-float{display:none}
 <section id="club"><div class="wrap"><div class="section-head"><small>CLIENTES STYLO</small><h2>Club STYLO</h2><p>Tu tarjeta, tus puntos y tus beneficios. Información privada: solo vos y STYLO UNIKO pueden verla.</p></div>
 <div class="client-panel" id="clientAuthPanel"><div id="clientAuthForms"><div class="client-grid"><div><h3>Ingresar con correo</h3><label for="clientEmail">Correo electrónico</label><input id="clientEmail" type="email" autocomplete="email" placeholder="tu@email.com"><label for="clientPassword">Contraseña</label><input id="clientPassword" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><label for="clientName">Nombre (para crear cuenta)</label><input id="clientName" type="text" maxlength="70" placeholder="Tu nombre"><label for="clientPhone">WhatsApp con código de país</label><input id="clientPhone" type="tel" placeholder="+54911..."> <div class="client-actions"><button class="client-btn" id="clientEmailLogin" type="button">ENTRAR</button><button class="client-alt" id="clientEmailSignup" type="button">CREAR CUENTA</button></div></div>
 <div><h3>Ingresar con teléfono</h3><p class="client-muted">Te enviamos un código SMS para verificar que el número sea tuyo.</p><label for="clientSmsPhone">Número de teléfono</label><input id="clientSmsPhone" type="tel" placeholder="+54911..." autocomplete="tel"><button class="client-btn" id="clientSendOtp" type="button">ENVIAR CÓDIGO SMS</button><label for="clientOtp">Código recibido</label><input id="clientOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="Código de 6 dígitos"><button class="client-alt" id="clientVerifyOtp" type="button">VERIFICAR Y ENTRAR</button></div></div><p id="clientAuthStatus" class="client-muted" role="status" aria-live="polite"></p></div>
-<div id="clientAccount" class="admin-hidden"><div class="client-card"><div class="card-brand">STYLO UNIKO <span style="color:#ff454c">· CLUB</span></div><div class="card-number" id="clientCardNumber">SOCIO STYLO</div><div class="client-qr" id="clientQr" aria-label="Código QR de acceso al Club STYLO"></div><div class="card-name" id="clientCardName">CLIENTE</div><div class="card-points" id="clientCardPoints">0 PUNTOS</div></div><div class="client-grid" style="margin-top:14px"><div class="client-metric"><b id="clientDiscount">0%</b><span class="client-muted">Descuento disponible</span></div><div class="client-metric"><b id="clientNextReward">5</b><span class="client-muted">Puntos para el próximo beneficio</span></div></div><p class="client-muted" id="clientAccountInfo"></p><div class="client-actions"><button class="client-alt" id="clientPrintCard" type="button">IMPRIMIR TARJETA FÍSICA</button><button class="client-alt" id="clientLinkPhone" type="button">VINCULAR / VERIFICAR TELÉFONO</button><button class="client-alt" id="clientLogout" type="button">CERRAR SESIÓN</button></div><div id="clientLinkPhoneBox" class="admin-hidden"><label for="clientLinkPhoneInput">Tu teléfono con código de país</label><input id="clientLinkPhoneInput" type="tel" placeholder="+54911..."><button class="client-btn" id="clientLinkPhoneSend" type="button">ENVIAR VERIFICACIÓN</button><label for="clientLinkPhoneCode">Código SMS</label><input id="clientLinkPhoneCode" inputmode="numeric" placeholder="Código de 6 dígitos"><button class="client-alt" id="clientLinkPhoneVerify" type="button">CONFIRMAR TELÉFONO</button></div></div></div></div></section>
+<div id="clientAccount" class="admin-hidden"><div class="client-card"><div class="card-brand">STYLO UNIKO <span style="color:#ff454c">· CLUB</span></div><div class="card-number" id="clientCardNumber">SOCIO STYLO</div><div class="client-qr" id="clientQr" aria-label="Código QR de acceso al Club STYLO"></div><div class="card-name" id="clientCardName">CLIENTE</div><div class="card-points" id="clientCardPoints">0 PUNTOS</div></div><div class="client-grid" style="margin-top:14px"><div class="client-metric"><b id="clientDiscount">0%</b><span class="client-muted">Descuento disponible</span></div><div class="client-metric"><b id="clientNextReward">5</b><span class="client-muted">Puntos para el próximo beneficio</span></div></div><p class="client-muted" id="clientAccountInfo"></p>
+<div class="client-history" id="clientHistoryPanel">
+ <div class="client-history-head"><div><h3>Mis turnos</h3><p class="client-muted">Consultá tus próximas visitas y tu historial.</p></div><button class="client-alt" id="clientRefreshAppointments" type="button">ACTUALIZAR</button></div>
+ <div id="clientAppointmentsList" class="client-history-list" aria-live="polite"><p class="client-muted">Iniciá sesión y verificá tu teléfono para consultar tus turnos.</p></div>
+</div>
+<div class="client-actions"><button class="client-alt" id="clientPrintCard" type="button">IMPRIMIR TARJETA FÍSICA</button><button class="client-alt" id="clientLinkPhone" type="button">VINCULAR / VERIFICAR TELÉFONO</button><button class="client-alt" id="clientLogout" type="button">CERRAR SESIÓN</button></div><div id="clientLinkPhoneBox" class="admin-hidden"><label for="clientLinkPhoneInput">Tu teléfono con código de país</label><input id="clientLinkPhoneInput" type="tel" placeholder="+54911..."><button class="client-btn" id="clientLinkPhoneSend" type="button">ENVIAR VERIFICACIÓN</button><label for="clientLinkPhoneCode">Código SMS</label><input id="clientLinkPhoneCode" inputmode="numeric" placeholder="Código de 6 dígitos"><button class="client-alt" id="clientLinkPhoneVerify" type="button">CONFIRMAR TELÉFONO</button></div></div></div></div></section>
 
 <section id="reservas"><div class="wrap">
  <div class="section-head"><small>TURNOS</small><h2>Reservá tu lugar</h2><p>Atención todos los días de 10:00 a 20:30. Dejamos hasta 1 hora y media entre turnos para contemplar traslados a domicilio.</p></div>
@@ -683,6 +699,31 @@ body:not(.role-selected)>.wa-float{display:none}
    const pts=Number(card?.points||0),discount=Number(card?.discount_percent||0),next=pts<5?5-pts:pts<10?10-pts:0;
    $('clientCardNumber').textContent=profile.card_number||'SOCIO STYLO';$('clientCardName').textContent=(profile.display_name||'SOCIO STYLO').toUpperCase();$('clientCardPoints').textContent=pts+' PUNTOS';$('clientDiscount').textContent=discount+'%';const qr=$('clientQr');if(qr&&window.QRCode){qr.replaceChildren();new QRCode(qr,{text:location.origin+location.pathname+'?socio='+encodeURIComponent(profile.card_number)+'#club',width:66,height:66,colorDark:'#09090b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}$('clientNextReward').textContent=next===0?'BENEFICIO ACTIVO':next;$('clientAccountInfo').textContent='Tu tarjeta es privada. El número de socio también identifica tu tarjeta física.';
  }
+ async function loadMyAppointments(){
+   const host=$('clientAppointmentsList');if(!host||!db)return;
+   host.replaceChildren();
+   const loading=document.createElement('p');loading.className='client-muted';loading.textContent='Cargando tus turnos...';host.append(loading);
+   const {data,error}=await db.rpc('get_my_appointments');
+   host.replaceChildren();
+   if(error){const msg=document.createElement('p');msg.className='client-muted';msg.textContent=error.message.includes('verificado')?'Para consultar tus turnos, verificá tu WhatsApp desde “VINCULAR / VERIFICAR TELÉFONO”.':'No se pudieron cargar tus turnos. Comprobá que esté aplicada la actualización SQL.';host.append(msg);return;}
+   if(!data||!data.length){const empty=document.createElement('p');empty.className='client-muted';empty.textContent='Todavía no encontramos turnos asociados a tu teléfono verificado.';host.append(empty);return;}
+   const labels={pending:'Pendiente',confirmed:'Confirmado',cancelled:'Cancelado',completed:'Realizado'};
+   data.forEach(a=>{
+     const card=document.createElement('article');card.className='client-history-item';
+     const top=document.createElement('div');top.className='client-history-item-top';
+     const service=document.createElement('strong');service.textContent=a.service_name||'Servicio';
+     const state=document.createElement('span');state.className='client-history-status status-'+a.status;state.textContent=labels[a.status]||a.status;
+     top.append(service,state);
+     const details=document.createElement('p');details.className='client-muted';
+     const date=String(a.appointment_date||'').split('-').reverse().join('/');
+     const time=String(a.appointment_time||'').slice(0,5);
+     details.textContent=date+' · '+time+' · '+(a.place||'');
+     card.append(top,details);
+     if(a.status==='completed'&&a.price_charged!==null&&a.price_charged!==undefined){const price=document.createElement('p');price.className='client-history-price';price.textContent='Importe registrado: $'+Number(a.price_charged).toLocaleString('es-AR');card.append(price);}
+     host.append(card);
+   });
+ }
+ $('clientRefreshAppointments').onclick=()=>loadMyAppointments().catch(()=>{});
  async function ensureProfile(user,extra={}){
    const meta=user.user_metadata||{};
    const payload={id:user.id,display_name:extra.display_name||meta.full_name||meta.name||user.phone||user.email||'Socio STYLO',phone:extra.phone||user.phone||null};
@@ -690,6 +731,7 @@ body:not(.role-selected)>.wa-float{display:none}
    const {data:profile,error:pe}=await db.from('customer_profiles').select('id,display_name,phone,card_number').eq('id',user.id).single();if(pe)throw pe;
    const {data:card,error:ce}=await db.rpc('get_my_club_card');if(ce)throw ce;
    renderAccount(profile,card||{});
+   await loadMyAppointments();
  }
  async function current(){const {data}=await db.auth.getSession();if(data.session?.user){try{await ensureProfile(data.session.user)}catch(e){status(e.message)}}}
  $('clientEmailLogin').onclick=async()=>{try{status('Ingresando...');const {data,error}=await db.auth.signInWithPassword({email:$('clientEmail').value.trim(),password:$('clientPassword').value});if(error)throw error;await ensureProfile(data.user);status('Sesión iniciada.')}catch(e){status(e.message||'No se pudo iniciar sesión.')}};
