@@ -305,6 +305,62 @@ footer{border-top-color:var(--line)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* STYLO ÚNIKO · diseño compacto: menos scroll, mismas funciones */
+.hero{min-height:clamp(410px,68svh,590px);padding:54px 0 62px}
+.hero-content{max-width:720px}
+.hero p{line-height:1.62;margin:14px 0}
+.actions{margin-top:22px}
+section{padding:48px 0}
+.section-head{margin-bottom:22px}
+.section-head p{line-height:1.55;margin:9px 0 0}
+.gallery{gap:13px}
+.photo{min-height:225px;padding:16px}
+.services{gap:13px}
+.service{padding:19px}
+.service h3{margin:7px 0 4px}
+.contact{padding:clamp(22px,3.5vw,36px)}
+.stylo-faq details{margin-bottom:9px}
+/* Navegación compacta y deslizable en móvil, sin quitar accesos */
+@media(max-width:700px){
+ .nav{min-height:62px;align-items:center;gap:8px}
+ .nav nav{display:flex;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;gap:15px;padding:8px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nav nav::-webkit-scrollbar{display:none}
+ .nav nav a{flex:none;font-size:.76rem}
+ .hero{min-height:clamp(360px,62svh,470px);padding:43px 0 48px}
+ .hero p{font-size:.98rem;line-height:1.55}
+ .actions{margin-top:17px;gap:9px}
+ section{padding:36px 0}
+ .section-head{margin-bottom:17px}
+ .section-head h2{font-size:clamp(1.8rem,7vw,2.5rem)}
+ .section-head p{font-size:.91rem;line-height:1.5}
+ .gallery{gap:10px}
+ .photo{min-height:185px;padding:13px}
+ .services{gap:10px}
+ .service{padding:16px}
+ .booking-card,.review-card{padding:15px}
+ .contact{padding:21px;gap:16px}
+}
+@media(max-width:480px){
+ .brand-mark{width:36px;height:36px}
+ .brand-name{font-size:.78rem;letter-spacing:.04em}
+ .nav{width:94%}
+ .nav nav{gap:12px}
+ .nav nav a{font-size:.71rem}
+ .hero{min-height:370px;padding:38px 0 43px}
+ h1{margin:13px 0;font-size:clamp(2.8rem,14vw,3.8rem)}
+ .eyebrow{font-size:.7rem;letter-spacing:.16em}
+ .actions .btn{flex:1 1 145px;padding:11px 13px;font-size:.86rem}
+ section{padding:31px 0}
+ .section-head{margin-bottom:15px}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photo{min-height:165px}
+ .service{padding:14px}
+ .service b{font-size:1.35rem}
+ .contact{display:flex;flex-direction:column;align-items:flex-start}
+}
+
 </style>
 </head>
 <body>
